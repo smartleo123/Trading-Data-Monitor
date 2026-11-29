@@ -1,26 +1,18 @@
 {
   "source": "Deribit production public API",
-  "checkedAt": "2026-11-28T16:50:07.980Z",
-  "serverTime": "2026-11-28T16:50:08.167Z",
-  "clockSkewMs": 187,
-  "spot": 59575.21,
+  "checkedAt": "2026-11-29T01:13:15.286Z",
+  "serverTime": "2026-11-29T01:13:15.485Z",
+  "clockSkewMs": 199,
+  "spot": 59168.49,
   "listedInstruments": 956,
   "selected": 56,
   "fresh": 20,
   "followed": 36,
-  "verified": 9,
-  "rejected": 47,
+  "verified": 10,
+  "rejected": 46,
   "failures": [
     {
       "name": "BTC-18DEC26-56000-P",
-      "reason": "get_order_book HTTP 429"
-    },
-    {
-      "name": "BTC-18DEC26-63000-P",
-      "reason": "get_order_book HTTP 429"
-    },
-    {
-      "name": "BTC-18DEC26-63000-C",
       "reason": "get_order_book HTTP 429"
     },
     {
@@ -28,15 +20,23 @@
       "reason": "get_order_book HTTP 429"
     },
     {
+      "name": "BTC-18DEC26-63000-C",
+      "reason": "get_order_book HTTP 429"
+    },
+    {
+      "name": "BTC-18DEC26-63000-P",
+      "reason": "get_order_book HTTP 429"
+    },
+    {
       "name": "BTC-18DEC26-66000-P",
       "reason": "get_order_book HTTP 429"
     },
     {
-      "name": "BTC-25DEC26-52000-C",
+      "name": "BTC-25DEC26-52000-P",
       "reason": "get_order_book HTTP 429"
     },
     {
-      "name": "BTC-25DEC26-52000-P",
+      "name": "BTC-25DEC26-52000-C",
       "reason": "get_order_book HTTP 429"
     },
     {
@@ -48,11 +48,11 @@
       "reason": "get_order_book HTTP 429"
     },
     {
-      "name": "BTC-25DEC26-64000-C",
+      "name": "BTC-25DEC26-62000-P",
       "reason": "get_order_book HTTP 429"
     }
   ],
-  "historyObservations": 51,
+  "historyObservations": 52,
   "archiveMonths": 1,
   "limitations": "Best bid/ask are not guaranteed fills; 4-hour snapshot frequency. Past order books cannot be reconstructed by requesting current ticker."
 }
