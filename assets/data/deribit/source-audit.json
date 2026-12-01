@@ -1,58 +1,58 @@
 {
   "source": "Deribit production public API",
-  "checkedAt": "2026-11-30T21:21:56.915Z",
-  "serverTime": "2026-11-30T21:21:57.113Z",
-  "clockSkewMs": 198,
-  "spot": 58611.12,
-  "listedInstruments": 916,
+  "checkedAt": "2026-12-01T15:58:43.664Z",
+  "serverTime": "2026-12-01T15:58:43.889Z",
+  "clockSkewMs": 225,
+  "spot": 61028.89,
+  "listedInstruments": 914,
   "selected": 56,
   "fresh": 20,
   "followed": 36,
-  "verified": 8,
-  "rejected": 48,
+  "verified": 10,
+  "rejected": 46,
   "failures": [
-    {
-      "name": "BTC-25DEC26-58000-C",
-      "reason": "get_order_book HTTP 429"
-    },
     {
       "name": "BTC-25DEC26-62000-C",
       "reason": "get_order_book HTTP 429"
     },
     {
-      "name": "BTC-25DEC26-66000-C",
+      "name": "BTC-25DEC26-65000-C",
       "reason": "get_order_book HTTP 429"
     },
     {
-      "name": "BTC-25DEC26-62000-P",
+      "name": "BTC-25DEC26-65000-P",
       "reason": "get_order_book HTTP 429"
     },
     {
-      "name": "BTC-25DEC26-66000-P",
+      "name": "BTC-25DEC26-68000-C",
       "reason": "get_order_book HTTP 429"
     },
     {
-      "name": "BTC-29JAN27-52000-P",
+      "name": "BTC-29JAN27-54000-P",
       "reason": "get_order_book HTTP 429"
     },
     {
-      "name": "BTC-29JAN27-52000-C",
+      "name": "BTC-29JAN27-54000-C",
       "reason": "get_order_book HTTP 429"
     },
     {
-      "name": "BTC-29JAN27-55000-C",
+      "name": "BTC-25DEC26-68000-P",
       "reason": "get_order_book HTTP 429"
     },
     {
-      "name": "BTC-29JAN27-59000-C",
+      "name": "BTC-29JAN27-57000-P",
       "reason": "get_order_book HTTP 429"
     },
     {
-      "name": "BTC-29JAN27-55000-P",
+      "name": "BTC-29JAN27-61000-C",
+      "reason": "get_order_book HTTP 429"
+    },
+    {
+      "name": "BTC-29JAN27-61000-P",
       "reason": "get_order_book HTTP 429"
     }
   ],
-  "historyObservations": 56,
-  "archiveMonths": 1,
+  "historyObservations": 57,
+  "archiveMonths": 2,
   "limitations": "Best bid/ask are not guaranteed fills; 4-hour snapshot frequency. Past order books cannot be reconstructed by requesting current ticker."
 }
