@@ -1,58 +1,58 @@
 {
   "source": "Deribit production public API",
-  "checkedAt": "2026-12-01T15:58:43.664Z",
-  "serverTime": "2026-12-01T15:58:43.889Z",
-  "clockSkewMs": 225,
-  "spot": 61028.89,
-  "listedInstruments": 914,
+  "checkedAt": "2026-12-02T13:50:41.002Z",
+  "serverTime": "2026-12-02T13:50:41.347Z",
+  "clockSkewMs": 345,
+  "spot": 59745.27,
+  "listedInstruments": 928,
   "selected": 56,
   "fresh": 20,
   "followed": 36,
-  "verified": 10,
-  "rejected": 46,
+  "verified": 8,
+  "rejected": 48,
   "failures": [
     {
-      "name": "BTC-25DEC26-62000-C",
+      "name": "BTC-25DEC26-56000-P",
       "reason": "get_order_book HTTP 429"
     },
     {
-      "name": "BTC-25DEC26-65000-C",
+      "name": "BTC-25DEC26-64000-C",
       "reason": "get_order_book HTTP 429"
     },
     {
-      "name": "BTC-25DEC26-65000-P",
+      "name": "BTC-25DEC26-67000-C",
       "reason": "get_order_book HTTP 429"
     },
     {
-      "name": "BTC-25DEC26-68000-C",
+      "name": "BTC-25DEC26-64000-P",
       "reason": "get_order_book HTTP 429"
     },
     {
-      "name": "BTC-29JAN27-54000-P",
+      "name": "BTC-25DEC26-67000-P",
       "reason": "get_order_book HTTP 429"
     },
     {
-      "name": "BTC-29JAN27-54000-C",
+      "name": "BTC-29JAN27-53000-C",
       "reason": "get_order_book HTTP 429"
     },
     {
-      "name": "BTC-25DEC26-68000-P",
+      "name": "BTC-29JAN27-53000-P",
       "reason": "get_order_book HTTP 429"
     },
     {
-      "name": "BTC-29JAN27-57000-P",
+      "name": "BTC-29JAN27-56000-C",
       "reason": "get_order_book HTTP 429"
     },
     {
-      "name": "BTC-29JAN27-61000-C",
+      "name": "BTC-29JAN27-56000-P",
       "reason": "get_order_book HTTP 429"
     },
     {
-      "name": "BTC-29JAN27-61000-P",
+      "name": "BTC-29JAN27-63000-P",
       "reason": "get_order_book HTTP 429"
     }
   ],
-  "historyObservations": 57,
+  "historyObservations": 58,
   "archiveMonths": 2,
   "limitations": "Best bid/ask are not guaranteed fills; 4-hour snapshot frequency. Past order books cannot be reconstructed by requesting current ticker."
 }
