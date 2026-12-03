@@ -1,58 +1,58 @@
 {
   "source": "Deribit production public API",
-  "checkedAt": "2026-12-02T13:50:41.002Z",
-  "serverTime": "2026-12-02T13:50:41.347Z",
-  "clockSkewMs": 345,
-  "spot": 59745.27,
-  "listedInstruments": 928,
+  "checkedAt": "2026-12-03T18:05:56.109Z",
+  "serverTime": "2026-12-03T18:05:56.392Z",
+  "clockSkewMs": 283,
+  "spot": 52538.05,
+  "listedInstruments": 1042,
   "selected": 56,
   "fresh": 20,
   "followed": 36,
-  "verified": 8,
-  "rejected": 48,
+  "verified": 9,
+  "rejected": 47,
   "failures": [
+    {
+      "name": "BTC-25DEC26-52000-C",
+      "reason": "get_order_book HTTP 429"
+    },
+    {
+      "name": "BTC-25DEC26-56000-C",
+      "reason": "get_order_book HTTP 429"
+    },
+    {
+      "name": "BTC-25DEC26-59000-C",
+      "reason": "get_order_book HTTP 429"
+    },
     {
       "name": "BTC-25DEC26-56000-P",
       "reason": "get_order_book HTTP 429"
     },
     {
-      "name": "BTC-25DEC26-64000-C",
+      "name": "BTC-29JAN27-46000-C",
       "reason": "get_order_book HTTP 429"
     },
     {
-      "name": "BTC-25DEC26-67000-C",
+      "name": "BTC-25DEC26-59000-P",
       "reason": "get_order_book HTTP 429"
     },
     {
-      "name": "BTC-25DEC26-64000-P",
+      "name": "BTC-29JAN27-46000-P",
       "reason": "get_order_book HTTP 429"
     },
     {
-      "name": "BTC-25DEC26-67000-P",
+      "name": "BTC-29JAN27-49000-C",
+      "reason": "get_order_book HTTP 429"
+    },
+    {
+      "name": "BTC-29JAN27-49000-P",
       "reason": "get_order_book HTTP 429"
     },
     {
       "name": "BTC-29JAN27-53000-C",
       "reason": "get_order_book HTTP 429"
-    },
-    {
-      "name": "BTC-29JAN27-53000-P",
-      "reason": "get_order_book HTTP 429"
-    },
-    {
-      "name": "BTC-29JAN27-56000-C",
-      "reason": "get_order_book HTTP 429"
-    },
-    {
-      "name": "BTC-29JAN27-56000-P",
-      "reason": "get_order_book HTTP 429"
-    },
-    {
-      "name": "BTC-29JAN27-63000-P",
-      "reason": "get_order_book HTTP 429"
     }
   ],
-  "historyObservations": 58,
+  "historyObservations": 59,
   "archiveMonths": 2,
   "limitations": "Best bid/ask are not guaranteed fills; 4-hour snapshot frequency. Past order books cannot be reconstructed by requesting current ticker."
 }
