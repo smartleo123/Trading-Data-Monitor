@@ -431,7 +431,11 @@
         const yahooPending=new Map(),yahooQuoteCache=new Map();
         const quoteGatewayHealth={failures:0,retryAt:0};
         function activeQuoteGateway(){
-            const configured=String(window.HAKU_QUOTE_API_BASE||'').trim();
+            let configured=String(window.HAKU_QUOTE_API_BASE||'').trim();
+            // A Vercel-hosted copy of the site can use its own serverless route
+            // immediately; the existing GitHub Pages site stays opt-in.
+            if(!configured && window.location.hostname.endsWith('.vercel.app'))
+                configured=window.location.origin;
             if(!configured)return '';
             try{
                 const url=new URL(configured);
