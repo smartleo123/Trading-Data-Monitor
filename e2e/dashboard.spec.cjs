@@ -319,3 +319,24 @@ test('data health panel shows dated snapshots and supports manual verification',
  await expect(panel).toBeHidden();
  await expect(toggle).toHaveAttribute('aria-expanded','false');
 });
+
+test('configured backend quote route updates Taiwan cards without public CORS relays',async({page})=>{
+ const requests=[],proxyRequests=[];
+ page.on('request',r=>{
+  if(/proxy\\.cors\\.dev|api\\.codetabs\\.com/.test(r.url()))proxyRequests.push(r.url());
+ });
+ await page.route('https://haku-quotes.example.vercel.app/api/quote?symbol=*',route=>{
+  const symbol=new URL(route.request().url()).searchParams.get('symbol');
+  requests.push(symbol);
+  return route.fulfill({
+   status:200,contentType:'application/json',
+   headers:{'access-control-allow-origin':'*'},
+   body:JSON.stringify({symbol,price:100.5,prevClose:99,marketTime:Date.now()/1000,source:'Yahoo Finance (unofficial)',fetchedAt:Date.now()})
+  });
+ });
+ await page.evaluate(()=>{window.HAKU_QUOTE_API_BASE='https://haku-quotes.example.vercel.app';});
+ await page.locator('#market-tab-tw-stock').click();
+ await expect(page.locator('[data-tw-code="2330"] [data-tw-price]')).toHaveText('100.50',{timeout:15000});
+ expect(requests).toContain('2330.TW');
+ expect(proxyRequests).toHaveLength(0);
+});
