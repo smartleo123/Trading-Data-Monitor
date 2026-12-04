@@ -3,9 +3,6 @@
 // source, not a licensed exchange feed. Do not label as guaranteed real-time.
 const ALLOWED_SYMBOLS=new Set(['^TWII','0050.TW','009826.TW','2330.TW','2454.TW','2308.TW','2317.TW','MSTR','STRC']);
 const ALLOWED_ORIGINS=new Set(['https://smartleo123.github.io']);
-const cache=new Map();
-const pending=new Map();
-let cooldownUntil=0;
 function allowedOrigin(origin,env){
  const extra=String(env.QUOTE_ALLOWED_ORIGINS||'').split(',').map(v=>v.trim()).filter(Boolean);
  return !origin||ALLOWED_ORIGINS.has(origin)||extra.includes(origin);
@@ -23,6 +20,9 @@ function parseQuote(payload,symbol,now){
  return {symbol,price,prevClose:previous,marketTime,source:'Yahoo Finance (unofficial)',fetchedAt:now};
 }
 function createHandler({fetchImpl=fetch,clock=Date.now,env=process.env}={}){
+ // Isolate state per serverless instance/handler, including test instances.
+ const cache=new Map(),pending=new Map();
+ let cooldownUntil=0;
  return async function handler(req,res){
   const origin=req.headers?.origin||'';
   res.setHeader('Vary','Origin');
