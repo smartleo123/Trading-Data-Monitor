@@ -296,3 +296,26 @@ test('BTC perpetual panel displays verified closed-bar indicators and refuses st
  await page.locator('#btc-perp-refresh').click();
  await expect(page.locator('#btc-perp-detail')).toContainText('超過 150');
 });
+
+test('hidden market charts and large TDCC shards only load after their tab opens',async({page})=>{
+ await expect(page.locator('#market-view-us-stock [data-tv-mini-symbol] script')).toHaveCount(0);
+ await page.locator('#market-tab-us-stock').click();
+ await expect(page.locator('#market-view-us-stock [data-tv-mini-symbol] script')).toHaveCount(13);
+ await page.locator('#market-tab-tw-stock').click();
+ await expect(page.locator('#tw-weight-tbody tr').first()).toBeVisible();
+});
+
+test('data health panel shows dated snapshots and supports manual verification',async({page})=>{
+ const toggle=page.locator('#data-health-toggle'),panel=page.locator('#data-health-panel');
+ await expect(panel).toBeHidden();
+ await toggle.click();
+ await expect(toggle).toHaveAttribute('aria-expanded','true');
+ await expect(panel).toBeVisible();
+ await expect(page.locator('#data-health-results')).toContainText('台股融資融券');
+ await expect(page.locator('#data-health-results')).toContainText('TDCC 集保');
+ await page.locator('#data-health-refresh').click();
+ await expect(page.locator('#data-health-results')).toContainText('Deribit 選擇權稽核');
+ await page.keyboard.press('Escape');
+ await expect(panel).toBeHidden();
+ await expect(toggle).toHaveAttribute('aria-expanded','false');
+});
