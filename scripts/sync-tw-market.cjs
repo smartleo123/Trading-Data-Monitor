@@ -106,7 +106,7 @@ async function sync(){
    try{const latest=parseT86(await getJson(ROOT+'fund/T86?date='+date+'&selectType=ALLBUT0999&response=json'));leaders=latest;leaderDate=date;}
    catch(e){console.log('T86',date,'skipped:',e.message);}
   }
-  if(inst.size>=20&&margin.size>=20&&leaders.length)break;
+  // Never stop here just because cached history is full; a newer missing day still needs collection.
  }
  try {
   const latestPrices=parsePrices(await getJson('https://openapi.twse.com.tw/v1/exchangeReport/STOCK_DAY_ALL'));
