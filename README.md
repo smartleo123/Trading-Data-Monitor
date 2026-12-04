@@ -91,14 +91,50 @@ Actions tab after deployment to validate actual source access. No automated
 daily update can be guaranteed until a live run succeeds. Weights are holdings
 of **0050**, not the stock's share of total Taiwan-market capitalization.
 
-## Taiwan stock quotes
+## Taiwan stock quotes and optional backend
 
-The current Taiwan quote cards use Yahoo chart quotes via public web proxies.
-They can be delayed or unavailable. The UI uses the provider timestamp where
-available and does not claim a missing timestamp means a live quote. TWSE's
-public post-close API is not a substitute for licensed real-time intraday data.
-For consistently live quotes in a public dashboard, use a vendor feed with the
-appropriate redistribution license and keep credentials on a backend.
+The stock cards use Yahoo Finance's **unofficial** chart endpoint, which can be
+delayed, changed or rate-limited; it is **not** a licensed market-data feed.
+By default, GitHub Pages continues its best-effort browser-proxy requests and
+falls back to **clearly labeled official TWSE closing snapshots** for supported
+Taiwan symbols. The TWSE closing snapshot must never be represented as an
+intraday quote. The TWSE index is not in that closing stock-price snapshot.
+
+### Optional Vercel API
+
+A minimal serverless quote gateway is included at `api/quote.js`, with:
+- A strict, fixed symbol allowlist (the stock cards used by the site), fixed
+  Yahoo upstream, JSON validation, and required exchange timestamps.
+- 6-second upstream timeout, 512 KiB response-size limit, per-symbol in-flight
+  deduplication, 15-second process/CDN cache, and 60-second cooldown after
+  upstream HTTP 403/429. These are **best-effort per-instance limits**, not
+  a globally shared rate limiter across Vercel instances.
+- Explicit origin allowlisting for `https://smartleo123.github.io`.
+  If hosting the frontend at another origin, supply the server-side
+  `QUOTE_ALLOWED_ORIGINS` environment variable (comma-separated HTTPS origins).
+- No user-controlled upstream URLs, no credentials in the browser, and no
+  silent switch to public CORS proxies if the configured gateway returns an
+  error; TWSE closing-price fallback and offline labels remain available.
+
+To activate:
+1. Deploy this repository as a Vercel project with the `api/quote.js` serverless
+   function. GitHub Pages stays the frontend host.
+2. Confirm `GET https://YOUR-VERCEL-DOMAIN/api/quote?symbol=2330.TW` returns
+   validated JSON with `price`, `prevClose`, `marketTime`, `source` and
+   `fetchedAt`. If upstream Yahoo blocks the server, this intentionally returns
+   `502/503` instead of made-up values.
+3. Set `window.HAKU_QUOTE_API_BASE` in `assets/js/quote-config.js` to that
+   **HTTPS origin** (without `/api/quote`). Commit it to trigger Pages deployment.
+   **It defaults to an empty string**, so the current public site keeps working
+   without an external hosting account.
+4. Run `npm test` and `npm run test:e2e` after connecting the endpoint.
+   If live backend access is unavailable or licensing requirements apply,
+   simply leave the URL empty.
+
+This backend reduces browser CORS and repeated upstream requests but **does
+not** guarantee data timeliness, permission to redistribute Yahoo quotes, or
+avoid upstream source limits. A properly licensed provider and its API credentials
+kept **server-side** are required for guaranteed, compliant real-time quotes.
 
 ## TDCC stock & ETF ownership distribution lookup
 
