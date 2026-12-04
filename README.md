@@ -125,8 +125,10 @@ To activate:
    `502/503` instead of made-up values.
 3. Set `window.HAKU_QUOTE_API_BASE` in `assets/js/quote-config.js` to that
    **HTTPS origin** (without `/api/quote`). Commit it to trigger Pages deployment.
-   **It defaults to an empty string**, so the current public site keeps working
-   without an external hosting account.
+   **It defaults to an empty string on GitHub Pages**, so the current public
+   site keeps working without an external hosting account. When the complete
+   site runs on a `.vercel.app` origin, it will automatically prefer its
+   same-origin API without editing the configuration.
 4. Run `npm test` and `npm run test:e2e` after connecting the endpoint.
    If live backend access is unavailable or licensing requirements apply,
    simply leave the URL empty.
