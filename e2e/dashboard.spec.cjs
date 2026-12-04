@@ -323,7 +323,7 @@ test('data health panel shows dated snapshots and supports manual verification',
 test('configured backend quote route updates Taiwan cards without public CORS relays',async({page})=>{
  const requests=[],proxyRequests=[];
  page.on('request',r=>{
-  if(/proxy\\.cors\\.dev|api\\.codetabs\\.com/.test(r.url()))proxyRequests.push(r.url());
+  if(/proxy\.cors\.dev|api\.codetabs\.com/.test(r.url()))proxyRequests.push(r.url());
  });
  await page.route('https://haku-quotes.example.vercel.app/api/quote?symbol=*',route=>{
   const symbol=new URL(route.request().url()).searchParams.get('symbol');
