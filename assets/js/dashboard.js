@@ -484,7 +484,7 @@
                         return quote;
                     }catch(error){
                         quoteGatewayHealth.failures++;
-                        const limited=/\\b(?:429|403|503)\\b/.test(String(error?.message||error));
+                        const limited=/\b(?:429|403|503)\b/.test(String(error?.message||error));
                         quoteGatewayHealth.retryAt=Date.now()+(limited?60000:Math.min(60000,3000*2**Math.min(quoteGatewayHealth.failures,4)));
                         throw error;
                     }
