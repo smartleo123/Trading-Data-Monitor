@@ -42,20 +42,21 @@
    caveat.textContent=res.disclaimer+' 建議保守風險預算示例：單筆不超過資金 0.5%，不建議依訊號自動開高槓桿；資金費率、交易費、滑價、強平風險另計。此規則尚未通過策略績效回測。';
    detail.appendChild(caveat);
   }
-  async function refresh(){
-   if(document.hidden)return;
+  let refreshing=false;
+  async function refresh(force=false){
+   if(document.hidden||refreshing)return;
+   refreshing=true;
    status.textContent='正在確認 Deribit 已收盤 K 線與資金費率…';
    try{
-    const c=new AbortController(),timer=setTimeout(()=>c.abort(),12000);
-    let response;try{response=await fetch('assets/data/deribit/perpetual-signal.json',{cache:'no-store',signal:c.signal});}finally{clearTimeout(timer);}
-    if(!response.ok)throw Error('尚無正式的 BTC 永續數據快照');
-    const data=await response.json();
+    const data=await window.HakuMarketData.getJson('assets/data/deribit/perpetual-signal.json',
+      {ttlMs:60000,timeoutMs:12000,force:force===true});
     if(data.schemaVersion!==1||data.source!=='Deribit BTC-PERPETUAL')throw Error('數據來源格式不符');
     render(window.PerpetualSignals.evaluate(data,Date.now()));
    }catch(e){render({state:'WAIT',reason:['無法驗證最新行情：'+(e.message||String(e))],metrics:null,
     disclaimer:'未取得有效數據時不產生交易訊號。'});}
+   finally{refreshing=false;}
   }
-  document.getElementById('btc-perp-refresh')?.addEventListener('click',refresh);
+  document.getElementById('btc-perp-refresh')?.addEventListener('click',()=>refresh(true));
   document.addEventListener('visibilitychange',()=>{if(!document.hidden)refresh();});
   setInterval(refresh,300000);
   refresh();
