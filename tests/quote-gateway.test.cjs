@@ -7,9 +7,9 @@ function res(){
  const headers={};
  return {statusCode:200,headers,body:'',setHeader(k,v){headers[k.toLowerCase()]=v;},end(v=''){this.body=v;}};
 }
-async function request(handler,{url='/api/quote?symbol=2330.TW',origin='https://smartleo123.github.io',method='GET'}={}){
+async function request(handler,{url='/api/quote?symbol=2330.TW',origin='https://smartleo123.github.io',method='GET',host=''}={}){
  const response=res();
- await handler({method,url,headers:{origin}},response);
+ await handler({method,url,headers:{origin,host}},response);
  return {...response,json:response.body?JSON.parse(response.body):null};
 }
 test('gateway serves validated prices with source, exchange timestamp and explicit CORS',async()=>{
@@ -72,4 +72,13 @@ test('gateway bounds concurrent requests for one symbol',async()=>{
  const [ar,br]=await Promise.all([a,b]);
  assert.equal(ar.json.price,100.5);
  assert.equal(br.json.price,100.5);
+});
+
+test('Vercel preview permits only its exact HTTPS origin',async()=>{
+ const h=createHandler({clock:()=>NOW,fetchImpl:async()=>({ok:true,status:200,headers:{get:()=>null},text:async()=>chart()})});
+ const good=await request(h,{origin:'https://haku-preview.vercel.app',host:'haku-preview.vercel.app'});
+ assert.equal(good.statusCode,200);
+ assert.equal(good.headers['access-control-allow-origin'],'https://haku-preview.vercel.app');
+ assert.equal((await request(h,{origin:'https://evil.example',host:'haku-preview.vercel.app'})).statusCode,403);
+ assert.equal((await request(h,{origin:'http://haku-preview.vercel.app',host:'haku-preview.vercel.app'})).statusCode,403);
 });
