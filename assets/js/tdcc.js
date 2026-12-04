@@ -3,11 +3,11 @@
         // No per-user proxy calls or third-party credentials are needed on GitHub Pages.
         let tdcc0050Loaded=false;
         let tdccRequestId=0;
-        const tdccSymbolPattern=/^\\d{4}[0-9A-Z]{0,2}$/;
+        const tdccSymbolPattern=/^\d{4}[0-9A-Z]{0,2}$/;
         function tdccFetchIndex(){
             return window.HakuMarketData.getJson('assets/data/tdcc/index.json',{ttlMs:300000})
                 .then(v=>{
-                    if(!v||!Array.isArray(v.symbols)||!/\\d{4}-\\d{2}-\\d{2}/.test(v.date||''))throw Error('Invalid TDCC index');
+                    if(!v||!Array.isArray(v.symbols)||!/\d{4}-\d{2}-\d{2}/.test(v.date||''))throw Error('Invalid TDCC index');
                     return v;
                 });
         }
