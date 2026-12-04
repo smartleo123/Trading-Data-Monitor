@@ -68,6 +68,19 @@
                 </nav>
                 <div class="flex items-center gap-2 sm:gap-4 text-xs shrink-0">
                     <div class="relative">
+                        <button id="data-health-toggle" type="button" aria-expanded="false" aria-controls="data-health-panel" class="inline-flex items-center gap-1.5 bg-zinc-900/50 border border-zinc-850 hover:border-accentCyan/40 px-2.5 sm:px-3 py-2 rounded-xl transition-colors text-zinc-300" title="查看各資料快照日期及更新狀態">
+                            <i data-lucide="activity" class="w-3.5 h-3.5 text-accentCyan"></i> 資料狀態
+                        </button>
+                        <div id="data-health-panel" hidden class="absolute right-0 mt-2 w-80 max-w-[calc(100vw-2rem)] bg-darkCard border border-zinc-700 rounded-xl shadow-2xl shadow-black/60 z-50 p-3">
+                            <div class="flex items-center justify-between mb-2">
+                                <span class="text-sm font-bold text-white">排程資料新鮮度</span>
+                                <button id="data-health-refresh" type="button" class="text-xs text-accentCyan hover:underline">重新檢查</button>
+                            </div>
+                            <p class="text-[11px] text-zinc-500 mb-3">盤後／定期快照，不代表盤中即時行情</p>
+                            <div id="data-health-results" role="status" aria-live="polite" class="text-xs text-zinc-400 space-y-2">點擊檢查資料日期</div>
+                        </div>
+                    </div>
+                    <div class="relative">
                         <button onclick="toggleLinksMenu(event)" id="links-menu-btn" class="bg-zinc-900/50 border border-zinc-850 hover:border-accentCyan/40 px-2.5 sm:px-3 py-2 rounded-xl flex items-center gap-1.5 sm:gap-2 transition-colors">
                             <i data-lucide="bookmark" class="w-3.5 h-3.5 text-accentCyan shrink-0"></i>
                             <span class="text-zinc-300 font-mono hidden sm:inline">常用連結</span>
@@ -974,12 +987,12 @@
             </div>
         </div>
     </footer>
+    <script src="assets/js/market-data.js"></script>
     <script src="assets/js/tdcc.js"></script>
     <script src="assets/js/dashboard.js"></script>
     <!-- ═══════════════════════════════════════════════════════════
-         報價卡載入狀態：取得首筆報價前顯示「轉圈＋資料獲取中」，
-         逾時（20 秒）轉為「暫時無法取得，將自動重試」。
-         台股卡片的逾時計時自台股頁籤首次開啟才起算。
+         報價卡載入狀態：取得首筆報價前顯示載入提示。
+         台股離線及收盤備援由 dashboard.js 分別顯示，避免誤稱 LIVE。
          ═══════════════════════════════════════════════════════════ -->
     <link rel="stylesheet" href="assets/css/quote-status.css">
     <script src="assets/js/quote-status.js"></script>
@@ -1052,6 +1065,7 @@
     <link rel="stylesheet" href="assets/css/strategy-calculator.css">
     <script src="assets/js/perpetual-signals.js"></script>
     <script src="assets/js/perpetual-signals-ui.js"></script>
+    <script src="assets/js/data-health.js"></script>
     <script src="assets/js/options-archive.js"></script>
     <script src="assets/js/options-oos.js"></script>
     <script src="assets/js/options-execution.js"></script>
