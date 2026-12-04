@@ -84,6 +84,10 @@ function tradingDates(limit=27){
  }
  return list;
 }
+function missingTradingDates(dates, institutional, margin, leaderDate) {
+ // A full 20-day cache is not proof that a newly published date was collected.
+ return dates.filter(date=>!institutional.has(date)||!margin.has(date)||!leaderDate||date>leaderDate);
+}
 async function sync(){
  let previous={};
  try{previous=JSON.parse(fs.readFileSync(OUT,'utf8'));}catch{}
@@ -92,7 +96,7 @@ async function sync(){
  let leaders=previous.leaders||[],leaderDate=previous.leaderDate||null;
  let prices=previous.prices||{},priceDate=previous.priceDate||null;
  // Always examine the newest trading dates even when historical caches already contain 20 rows.
- const dates=tradingDates(12);
+ const dates=missingTradingDates(tradingDates(12),inst,margin,leaderDate);
  for(const date of dates){
   for(const [kind,map,api,parser] of [
    ['institutional',inst,'fund/BFI82U?date='+date+'&dayDate='+date+'&type=day&response=json',parseInstitution],
@@ -131,4 +135,4 @@ async function sync(){
  console.log('Saved TWSE snapshot', {institutional:institutional.length,margin:margins.length,leaders:leaders.length,prices:Object.keys(prices).length,dates:[institutional.at(-1)?.date,margins.at(-1)?.date,leaderDate,priceDate]});
 }
 if(require.main===module)sync().catch(e=>{console.error(e.message);process.exitCode=1;});
-module.exports={parseInstitution,parseT86,parseMargin,parsePrices,sync};
+module.exports={parseInstitution,parseT86,parseMargin,parsePrices,missingTradingDates,sync};
