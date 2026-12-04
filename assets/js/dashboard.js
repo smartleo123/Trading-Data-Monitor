@@ -728,13 +728,18 @@
             if(!usStockState.extrasLoaded){renderStockHeatmap('us-heatmap-container','SPX500');renderTechnicalGauge('us-technical-container','AMEX:VT');refreshFinancialsTabVisibility('us');renderEconomicCalendar('us-calendar-container','us,eu,cn,jp,gb');usStockState.extrasLoaded=true;}
         }
         // ===== 初始化 =====
-        window.onload=function(){
+        function startCryptoFeeds(){
             if(window.lucide)lucide.createIcons();
             fetchCryptoData();setInterval(()=>{if(!document.hidden)fetchCryptoData(true);},60000);
-            updateMstrReserve();setInterval(updateMstrReserve,3600000);
+            updateMstrReserve();setInterval(()=>{if(!document.hidden)updateMstrReserve();},3600000);
             updateMainCryptoCards();setInterval(()=>{if(!document.hidden)updateMainCryptoCards();},5000);
-            updateFundingRates();setInterval(updateFundingRates,30000);
-        };
+            updateFundingRates();setInterval(()=>{if(!document.hidden)updateFundingRates();},30000);
+        }
+        // DOMContentLoaded does not wait for external charts/images; window.onload
+        // can delay the first Binance prices when a third-party widget stalls.
+        if(document.readyState==='loading')
+            document.addEventListener('DOMContentLoaded',startCryptoFeeds,{once:true});
+        else startCryptoFeeds();
         // Keep only the visible overview chart and crypto cards eager; hidden-market widgets load on demand.
         (function preloadQuotes(){
             initMarketOverviewChart(); // 以官方 TradingView widget 顯示 BTC K 線
