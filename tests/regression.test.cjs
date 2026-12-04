@@ -97,7 +97,7 @@ test('opt-in quote gateway is preferred and never bypasses its throttle with pub
  const quote=await a.w.fetchYahooQuote('2330.TW');
  assert.equal(quote.price,100.5);
  assert.equal(tries.length,1);
- assert.match(tries[0],/haku-quotes\\.example\\.vercel\\.app\\/api\\/quote/);
+ assert.match(tries[0],/haku-quotes\.example\.vercel\.app\/api\/quote/);
  assert.ok(!tries[0].includes('cors.dev'));
  a.w.pxFetch=url=>{tries.push(url);return Promise.reject(Error('quote HTTP 503'))};
  await assert.rejects(a.w.fetchYahooQuote('2454.TW'),/503/);
