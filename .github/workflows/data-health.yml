@@ -1,0 +1,32 @@
+name: Monitor market data freshness
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'scripts/check-data-health.cjs'
+      - 'assets/js/freshness.js'
+      - '.github/workflows/data-health.yml'
+  schedule:
+    # 23:45 Asia/Taipei; best effort after local market and most scheduled feeds.
+    - cron: '45 15 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: monitor-market-freshness
+  cancel-in-progress: true
+
+jobs:
+  freshness:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Verify underlying data dates rather than job success timestamps
+        run: node scripts/check-data-health.cjs
