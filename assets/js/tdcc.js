@@ -3,30 +3,17 @@
         // No per-user proxy calls or third-party credentials are needed on GitHub Pages.
         let tdcc0050Loaded=false;
         let tdccRequestId=0;
-        let tdccIndexPromise=null;
-        const tdccShardPromises=new Map();
-        const tdccSymbolPattern=/^\d{4}[0-9A-Z]{0,2}$/;
+        const tdccSymbolPattern=/^\\d{4}[0-9A-Z]{0,2}$/;
         function tdccFetchIndex(){
-            if(!tdccIndexPromise){
-                tdccIndexPromise=fetch('assets/data/tdcc/index.json',{cache:'no-store'})
-                    .then(r=>{if(!r.ok)throw Error('TDCC index unavailable');return r.json();})
-                    .then(v=>{
-                        if(!v||!Array.isArray(v.symbols)||!/\d{4}-\d{2}-\d{2}/.test(v.date||''))throw Error('Invalid TDCC index');
-                        return v;
-                    }).catch(err=>{tdccIndexPromise=null;throw err;});
-            }
-            return tdccIndexPromise;
+            return window.HakuMarketData.getJson('assets/data/tdcc/index.json',{ttlMs:300000})
+                .then(v=>{
+                    if(!v||!Array.isArray(v.symbols)||!/\\d{4}-\\d{2}-\\d{2}/.test(v.date||''))throw Error('Invalid TDCC index');
+                    return v;
+                });
         }
         function tdccFetchShard(symbol){
             const prefix=symbol.slice(0,2);
-            if(!tdccShardPromises.has(prefix)){
-                const task=fetch('assets/data/tdcc/'+prefix+'.json',{cache:'no-store'})
-                    .then(r=>{if(!r.ok)throw Error('TDCC shard unavailable');return r.json();})
-                    .then(json=>{if(!json||typeof json!=='object'||Array.isArray(json))throw Error('Invalid TDCC shard');return json;})
-                    .catch(err=>{tdccShardPromises.delete(prefix);throw err;});
-                tdccShardPromises.set(prefix,task);
-            }
-            return tdccShardPromises.get(prefix);
+            return window.HakuMarketData.getJson('assets/data/tdcc/'+prefix+'.json',{ttlMs:300000});
         }
         function renderTdcc0050(snapshot){
             if(!snapshot || !tdccSymbolPattern.test(snapshot.symbol||'') ||
@@ -94,8 +81,7 @@
                 if(!current())return false;
                 // 0050 legacy snapshot remains a fallback for older deploys.
                 if(symbol==='0050' && error.message!=='NOT_FOUND'){
-                    return fetch('assets/data/0050-distribution.json',{cache:'no-store'})
-                        .then(r=>{if(!r.ok)throw Error('legacy snapshot unavailable');return r.json();})
+                    return window.HakuMarketData.getJson('assets/data/0050-distribution.json',{ttlMs:300000})
                         .then(snapshot=>{if(current()){renderTdcc0050(snapshot);return true;}return false;})
                         .catch(()=>{if(current())tdccShowError('0050 集保資料暫時無法取得，請使用官方查詢連結。');return false;});
                 }
