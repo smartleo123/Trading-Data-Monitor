@@ -3,9 +3,12 @@
 // source, not a licensed exchange feed. Do not label as guaranteed real-time.
 const ALLOWED_SYMBOLS=new Set(['^TWII','0050.TW','009826.TW','2330.TW','2454.TW','2308.TW','2317.TW','MSTR','STRC']);
 const ALLOWED_ORIGINS=new Set(['https://smartleo123.github.io']);
-function allowedOrigin(origin,env){
+function allowedOrigin(origin,env,host=''){
  const extra=String(env.QUOTE_ALLOWED_ORIGINS||'').split(',').map(v=>v.trim()).filter(Boolean);
- return !origin||ALLOWED_ORIGINS.has(origin)||extra.includes(origin);
+ // Same-origin Vercel previews can use their own API without explicit config.
+ const ownVercel=/^[a-z0-9.-]+\\.vercel\\.app$/i.test(host)?'https://'+host:'';
+ return !origin||ALLOWED_ORIGINS.has(origin)||extra.includes(origin)||
+  (ownVercel&&origin===ownVercel);
 }
 function parseQuote(payload,symbol,now){
  const result=payload?.chart?.result?.[0];
@@ -29,7 +32,7 @@ function createHandler({fetchImpl=fetch,clock=Date.now,env=process.env}={}){
   res.setHeader('X-Content-Type-Options','nosniff');
   res.setHeader('Access-Control-Allow-Methods','GET, OPTIONS');
   res.setHeader('Access-Control-Allow-Headers','Content-Type');
-  if(!allowedOrigin(origin,env)){
+  if(!allowedOrigin(origin,env,String(req.headers?.host||''))){
    res.statusCode=403;res.end(JSON.stringify({error:'origin_not_allowed'}));return;
   }
   if(origin)res.setHeader('Access-Control-Allow-Origin',origin);
