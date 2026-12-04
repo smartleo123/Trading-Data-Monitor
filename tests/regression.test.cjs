@@ -69,6 +69,24 @@ test('manual 0050 holdings refresh accepts text returned by shared proxy helper'
  assert.match(a.d.querySelector('#tw-weight-note').textContent,/已於|同步/);
  assert.equal(a.d.querySelector('#tw-weight-tbody tr:first-child td:nth-child(2)').textContent,'1100');
 });
+test('Yahoo quote broker shares requests, caches verified quotes and cools 429 proxy',async t=>{
+ const a=await boot(t),attempts=[];
+ a.w.eval('yahooQuoteCache.clear();yahooPending.clear();yahooProxyHealth.forEach(p=>{p.failures=0;p.retryAt=0;})');
+ const payload=JSON.stringify({chart:{result:[{meta:{regularMarketPrice:101,previousClose:100,regularMarketTime:Date.now()/1000}}]}});
+ a.w.pxFetch=url=>{
+  attempts.push(url);
+  return attempts.length===1?Promise.reject(Error('quote HTTP 429')):Promise.resolve(payload);
+ };
+ const p=a.w.fetchYahooQuote('2330.TW');
+ assert.equal(a.w.fetchYahooQuote('2330.TW'),p,'same symbol shares the in-flight request');
+ assert.equal((await p).price,101);
+ assert.equal(attempts.length,2);
+ assert.equal((await a.w.fetchYahooQuote('2330.TW')).price,101);
+ assert.equal(attempts.length,2,'valid price uses bounded cache');
+ assert.equal((await a.w.fetchYahooQuote('2454.TW')).price,101);
+ assert.equal(attempts.length,3);
+ assert.match(attempts[2],/api\\.codetabs\\.com/,'the rate-limited provider is skipped');
+});
 test('Taiwan quote scans do not overlap and previously live data marks offline on failure',async t=>{
  const a=await boot(t);const card=a.d.querySelector('[data-tw-quote]');
  a.w.eval('twQuoteScanPending=null; document.querySelectorAll("[data-tw-quote]").forEach(c=>twCardPending.delete(c))');
