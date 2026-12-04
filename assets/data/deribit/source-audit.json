@@ -1,10 +1,10 @@
 {
   "source": "Deribit production public API",
-  "checkedAt": "2026-12-04T05:29:06.460Z",
-  "serverTime": "2026-12-04T05:29:06.809Z",
-  "clockSkewMs": 349,
-  "spot": 51624.31,
-  "listedInstruments": 1060,
+  "checkedAt": "2026-12-04T10:15:07.261Z",
+  "serverTime": "2026-12-04T10:15:07.553Z",
+  "clockSkewMs": 292,
+  "spot": 50338.7,
+  "listedInstruments": 1032,
   "selected": 56,
   "fresh": 20,
   "followed": 36,
@@ -12,23 +12,23 @@
   "rejected": 4,
   "failures": [
     {
-      "name": "BTC-25DEC26-72000-C",
-      "reason": "買賣價差超過 20%：25.64%"
+      "name": "BTC-25DEC26-70000-C",
+      "reason": "買賣價差超過 20%：30.00%"
     },
     {
-      "name": "BTC-25DEC26-74000-C",
-      "reason": "買賣價差超過 20%：25.00%"
+      "name": "BTC-25DEC26-75000-C",
+      "reason": "買賣價差超過 20%：30.77%"
     },
     {
-      "name": "BTC-25DEC26-76000-C",
-      "reason": "買賣價差超過 20%：28.57%"
+      "name": "BTC-25DEC26-78000-C",
+      "reason": "買賣價差超過 20%：40.00%"
     },
     {
-      "name": "BTC-25DEC26-73000-C",
-      "reason": "買賣價差超過 20%：23.53%"
+      "name": "BTC-25DEC26-80000-C",
+      "reason": "買賣價差超過 20%：31.58%"
     }
   ],
-  "historyObservations": 60,
+  "historyObservations": 61,
   "archiveMonths": 2,
   "limitations": "Best bid/ask are not guaranteed fills; 4-hour snapshot frequency. Past order books cannot be reconstructed by requesting current ticker."
 }
