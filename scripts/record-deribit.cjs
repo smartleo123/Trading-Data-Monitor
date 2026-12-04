@@ -5,17 +5,37 @@ const History=require('./deribit-history.cjs');
 const ROOT='https://www.deribit.com/api/v2/public/';
 const AUDIT=path.join(__dirname,'../assets/data/deribit/source-audit.json');
 const sleep=ms=>new Promise(resolve=>setTimeout(resolve,ms));
-async function fetchRpc(method,params={}){
- const controller=new AbortController(),timer=setTimeout(()=>controller.abort(),15000);
- try{
-  const u=new URL(ROOT+method);
-  Object.entries(params).forEach(([k,v])=>u.searchParams.set(k,String(v)));
-  const res=await fetch(u,{signal:controller.signal,headers:{Accept:'application/json','User-Agent':'HakuTrade-public-market-data-audit/1.0'}});
-  if(!res.ok)throw Error(method+' HTTP '+res.status);
-  const j=await res.json();
-  if(j.error||j.result===undefined)throw Error(method+' '+(j.error?.message||'invalid RPC'));
-  return j.result;
- }finally{clearTimeout(timer);}
+async function fetchRpc(method,params={},deps={}){
+ const requester=deps.fetch||fetch,wait=deps.sleep||sleep;
+ const u=new URL(ROOT+method);
+ Object.entries(params).forEach(([k,v])=>u.searchParams.set(k,String(v)));
+ // Only retry explicit exchange rate limits. Do not retry malformed books or
+ // substitute unofficial quotes; public GitHub runner IPs have shared quotas.
+ const maxRetries=3;
+ for(let attempt=0;attempt<=maxRetries;attempt++){
+  const controller=new AbortController(),timer=setTimeout(()=>controller.abort(),15000);
+  let retryAfter=null;
+  try{
+   const res=await requester(u,{signal:controller.signal,headers:{Accept:'application/json','User-Agent':'HakuTrade-public-market-data-audit/1.0'}});
+   if(res.status===429){
+    const header=Number(res.headers?.get?.('retry-after'));
+    if(Number.isFinite(header)&&header>0)retryAfter=Math.min(20000,Math.ceil(header*1000));
+    if(attempt===maxRetries)throw Error(method+' HTTP 429 after '+(attempt+1)+' attempts');
+   }else{
+    if(!res.ok)throw Error(method+' HTTP '+res.status);
+    const j=await res.json();
+    if(j.error&&[10028,10040].includes(j.error.code)){
+     if(attempt===maxRetries)throw Error(method+' rate limit '+j.error.code+' after '+(attempt+1)+' attempts');
+    }else{
+     if(j.error||j.result===undefined)throw Error(method+' '+(j.error?.message||'invalid RPC'));
+     return j.result;
+    }
+   }
+  }finally{clearTimeout(timer);}
+  const backoff=retryAfter??Math.min(20000,1500*2**attempt);
+  await wait(backoff);
+ }
+ throw Error(method+' retry budget exhausted');
 }
 function chooseContracts(instruments,spot,now){
  const expiries=[...new Set(instruments.filter(x=>x.kind==='option'&&x.settlement_currency==='BTC'&&x.base_currency==='BTC'&&x.expiration_timestamp>now+12*86400000&&x.expiration_timestamp<now+65*86400000).map(x=>x.expiration_timestamp))].sort((a,b)=>a-b);
@@ -71,8 +91,8 @@ async function run(){
  const fresh=chooseContracts(instruments,spot,now);
  const selection=followContracts(instruments,old,now,fresh);
  const contracts={};const failures=[];
- for(let i=0;i<selection.length;i+=3){
-  await Promise.all(selection.slice(i,i+3).map(async meta=>{
+ // Pace order-book requests to avoid exhausting unauthenticated IP credits.
+ for(const meta of selection){
    try{
     const r=await fetchRpc('get_order_book',{instrument_name:meta.instrument_name,depth:1});
     const v=E.validateTicker({ticker:r,instrument:meta},{instrument_name:meta.instrument_name,qty:0.1,direction:1,spot},Date.now());
@@ -86,8 +106,7 @@ async function run(){
      spot:v.spot
     };
    }catch(e){failures.push({name:meta.instrument_name,reason:String(e.message||e).slice(0,110)});}
-  }));
-  await sleep(150);
+  }finally{await sleep(650);}
  }
  const symbols=Object.keys(contracts);
  if(symbols.length<6||!symbols.some(x=>x.endsWith('-C'))||!symbols.some(x=>x.endsWith('-P')))throw Error('Too few live validated two-sided option books ('+symbols.length+'); '+failures.slice(0,3).map(x=>x.reason).join('; '));
@@ -114,4 +133,4 @@ async function run(){
  console.log(JSON.stringify(audit));
 }
 if(require.main===module)run().catch(e=>{console.error('DERIBIT AUDIT FAILED:',e.stack);process.exitCode=1;});
-module.exports={chooseContracts,followContracts,readHistory,run};
+module.exports={chooseContracts,followContracts,readHistory,fetchRpc,run};
