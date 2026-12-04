@@ -85,7 +85,7 @@ test('Yahoo quote broker shares requests, caches verified quotes and cools 429 p
  assert.equal(attempts.length,2,'valid price uses bounded cache');
  assert.equal((await a.w.fetchYahooQuote('2454.TW')).price,101);
  assert.equal(attempts.length,3);
- assert.match(attempts[2],/api\\.codetabs\\.com/,'the rate-limited provider is skipped');
+ assert.match(attempts[2],/api\.codetabs\.com/,'the rate-limited provider is skipped');
 });
 test('Taiwan quote scans do not overlap and previously live data marks offline on failure',async t=>{
  const a=await boot(t);const card=a.d.querySelector('[data-tw-quote]');
