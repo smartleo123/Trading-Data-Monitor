@@ -425,9 +425,19 @@
             }
             return clockOpen?'delayed':'closed';
         }
+        // Per-provider health and single-flight prevent seven stock cards from
+        // repeatedly hammering the same blocked public proxy.
+        const yahooProxyHealth=[{failures:0,retryAt:0},{failures:0,retryAt:0}];
+        const yahooPending=new Map(),yahooQuoteCache=new Map();
         function fetchYahooQuote(symbol){
+            const now=Date.now();
+            const recent=yahooQuoteCache.get(symbol);
+            const taiwan=symbol.endsWith('.TW')||symbol==='^TWII';
+            const marketOpen=taiwan?isTwMarketOpen():isUSMarketOpen();
+            const ttl=marketOpen?15000:120000;
+            if(recent && now-recent.fetchedAt<ttl)return Promise.resolve(recent.quote);
+            if(yahooPending.has(symbol))return yahooPending.get(symbol);
             const url='https://query1.finance.yahoo.com/v8/finance/chart/'+encodeURIComponent(symbol)+'?interval=1m&range=1d';
-            // Avoid five serial proxies (45s/card) and restrict simultaneous Yahoo traffic.
             const proxies=[
                 'https://proxy.cors.dev/'+url,
                 'https://api.codetabs.com/v1/proxy/?quest='+encodeURIComponent(url)
@@ -440,7 +450,28 @@
                 if(!Number.isFinite(price)||price<=0||!Number.isFinite(prevClose)||prevClose<=0)throw Error('invalid Yahoo quote');
                 return {price,prevClose,marketTime:Number.isFinite(m.regularMarketTime)?m.regularMarketTime:null};
             };
-            return pxFetch(proxies[0]).then(parse).catch(()=>pxFetch(proxies[1]).then(parse));
+            const task=(async()=>{
+                let lastError;
+                for(let i=0;i<proxies.length;i++){
+                    const health=yahooProxyHealth[i];
+                    if(Date.now()<health.retryAt)continue;
+                    try{
+                        const quote=parse(await pxFetch(proxies[i]));
+                        health.failures=0;health.retryAt=0;
+                        yahooQuoteCache.set(symbol,{quote,fetchedAt:Date.now()});
+                        return quote;
+                    }catch(err){
+                        lastError=err;
+                        health.failures++;
+                        const limited=/\\b(?:429|403)\\b/.test(String(err?.message||err));
+                        const cooldown=limited?60000:Math.min(60000,3000*2**Math.min(health.failures,4));
+                        health.retryAt=Date.now()+cooldown;
+                    }
+                }
+                throw lastError||Error('Yahoo proxies cooling down; no verified live quote');
+            })().finally(()=>yahooPending.delete(symbol));
+            yahooPending.set(symbol,task);
+            return task;
         }
         const twCardPending=new WeakSet();
         let twQuoteScanPending=null;
