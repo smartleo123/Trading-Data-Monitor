@@ -1,58 +1,34 @@
 {
   "source": "Deribit production public API",
-  "checkedAt": "2026-12-03T18:05:56.109Z",
-  "serverTime": "2026-12-03T18:05:56.392Z",
-  "clockSkewMs": 283,
-  "spot": 52538.05,
-  "listedInstruments": 1042,
+  "checkedAt": "2026-12-04T05:29:06.460Z",
+  "serverTime": "2026-12-04T05:29:06.809Z",
+  "clockSkewMs": 349,
+  "spot": 51624.31,
+  "listedInstruments": 1060,
   "selected": 56,
   "fresh": 20,
   "followed": 36,
-  "verified": 9,
-  "rejected": 47,
+  "verified": 52,
+  "rejected": 4,
   "failures": [
     {
-      "name": "BTC-25DEC26-52000-C",
-      "reason": "get_order_book HTTP 429"
+      "name": "BTC-25DEC26-72000-C",
+      "reason": "買賣價差超過 20%：25.64%"
     },
     {
-      "name": "BTC-25DEC26-56000-C",
-      "reason": "get_order_book HTTP 429"
+      "name": "BTC-25DEC26-74000-C",
+      "reason": "買賣價差超過 20%：25.00%"
     },
     {
-      "name": "BTC-25DEC26-59000-C",
-      "reason": "get_order_book HTTP 429"
+      "name": "BTC-25DEC26-76000-C",
+      "reason": "買賣價差超過 20%：28.57%"
     },
     {
-      "name": "BTC-25DEC26-56000-P",
-      "reason": "get_order_book HTTP 429"
-    },
-    {
-      "name": "BTC-29JAN27-46000-C",
-      "reason": "get_order_book HTTP 429"
-    },
-    {
-      "name": "BTC-25DEC26-59000-P",
-      "reason": "get_order_book HTTP 429"
-    },
-    {
-      "name": "BTC-29JAN27-46000-P",
-      "reason": "get_order_book HTTP 429"
-    },
-    {
-      "name": "BTC-29JAN27-49000-C",
-      "reason": "get_order_book HTTP 429"
-    },
-    {
-      "name": "BTC-29JAN27-49000-P",
-      "reason": "get_order_book HTTP 429"
-    },
-    {
-      "name": "BTC-29JAN27-53000-C",
-      "reason": "get_order_book HTTP 429"
+      "name": "BTC-25DEC26-73000-C",
+      "reason": "買賣價差超過 20%：23.53%"
     }
   ],
-  "historyObservations": 59,
+  "historyObservations": 60,
   "archiveMonths": 2,
   "limitations": "Best bid/ask are not guaranteed fills; 4-hour snapshot frequency. Past order books cannot be reconstructed by requesting current ticker."
 }
