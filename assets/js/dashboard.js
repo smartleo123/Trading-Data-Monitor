@@ -463,7 +463,7 @@
                     }catch(err){
                         lastError=err;
                         health.failures++;
-                        const limited=/\\b(?:429|403)\\b/.test(String(err?.message||err));
+                        const limited=/\b(?:429|403)\b/.test(String(err?.message||err));
                         const cooldown=limited?60000:Math.min(60000,3000*2**Math.min(health.failures,4));
                         health.retryAt=Date.now()+cooldown;
                     }
