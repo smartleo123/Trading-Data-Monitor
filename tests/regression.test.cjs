@@ -87,6 +87,30 @@ test('Yahoo quote broker shares requests, caches verified quotes and cools 429 p
  assert.equal(attempts.length,3);
  assert.match(attempts[2],/api\.codetabs\.com/,'the rate-limited provider is skipped');
 });
+test('opt-in quote gateway is preferred and never bypasses its throttle with public proxies',async t=>{
+ const a=await boot(t);
+ const tries=[];
+ a.w.eval("yahooQuoteCache.clear();yahooPending.clear();quoteGatewayHealth.failures=0;quoteGatewayHealth.retryAt=0");
+ a.w.HAKU_QUOTE_API_BASE='https://haku-quotes.example.vercel.app';
+ const payload={symbol:'2330.TW',price:100.5,prevClose:99,marketTime:Date.now()/1000,source:'Yahoo Finance (unofficial)'};
+ a.w.pxFetch=url=>{tries.push(url);return Promise.resolve(JSON.stringify(payload));};
+ const quote=await a.w.fetchYahooQuote('2330.TW');
+ assert.equal(quote.price,100.5);
+ assert.equal(tries.length,1);
+ assert.match(tries[0],/haku-quotes\\.example\\.vercel\\.app\\/api\\/quote/);
+ assert.ok(!tries[0].includes('cors.dev'));
+ a.w.pxFetch=url=>{tries.push(url);return Promise.reject(Error('quote HTTP 503'))};
+ await assert.rejects(a.w.fetchYahooQuote('2454.TW'),/503/);
+ await assert.rejects(a.w.fetchYahooQuote('2317.TW'),/cooling down/);
+ assert.equal(tries.length,2,'no public proxy must bypass a rate-limited backend');
+ assert.ok(a.w.eval('quoteGatewayHealth.retryAt>Date.now()'));
+});
+test('invalid gateway configuration safely preserves the existing quote fallback',async t=>{
+ const a=await boot(t);
+ a.w.HAKU_QUOTE_API_BASE='http://insecure.invalid';
+ assert.equal(a.w.activeQuoteGateway(),'');
+ assert.equal(a.w.eval('Boolean(window.HAKU_QUOTE_API_BASE)'),true);
+});
 test('Taiwan quote scans do not overlap and previously live data marks offline on failure',async t=>{
  const a=await boot(t);const card=a.d.querySelector('[data-tw-quote]');
  a.w.eval('twQuoteScanPending=null; document.querySelectorAll("[data-tw-quote]").forEach(c=>twCardPending.delete(c))');
