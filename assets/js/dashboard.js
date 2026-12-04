@@ -444,15 +444,9 @@
         }
         const twCardPending=new WeakSet();
         let twQuoteScanPending=null;
-        let twClosingSnapshotPromise=null;
         function loadTwClosingSnapshot(){
-            if(!twClosingSnapshotPromise){
-                twClosingSnapshotPromise=fetch('assets/data/tw-market-snapshot.json',{cache:'no-store'})
-                    .then(r=>{if(!r.ok)throw Error('snapshot unavailable');return r.json();})
-                    .then(data=>data&&typeof data.prices==='object'?data:Promise.reject(Error('snapshot prices unavailable')))
-                    .catch(e=>{twClosingSnapshotPromise=null;throw e;});
-            }
-            return twClosingSnapshotPromise;
+            return window.HakuMarketData.getJson('assets/data/tw-market-snapshot.json',{ttlMs:120000})
+                .then(data=>data&&data.prices&&typeof data.prices==='object'?data:Promise.reject(Error('snapshot prices unavailable')));
         }
         function showTwClosingFallback(card,data){
             const symbol=card.getAttribute('data-tw-code');
@@ -518,7 +512,8 @@
             fetchTwQuotes();
             // A complete scan can take over 10s. Never start a second overlapping scan.
             twQuotesTimer=setInterval(()=>{
-                if(!document.hidden && !twQuoteScanPending)fetchTwQuotes();
+                const twPanel=document.getElementById('market-view-tw-stock');
+                if(!document.hidden && twPanel && !twPanel.classList.contains('hidden') && !twQuoteScanPending)fetchTwQuotes();
             },isTwMarketOpen()?20000:120000);
         }
         function renderTwSingleQuotes(){startTwRealtimeQuotes();}
@@ -576,8 +571,6 @@
         window.fillTwInstColumn=function(){
             document.querySelectorAll('[data-twi]').forEach(el=>{el.innerHTML=fmtTwInst(el.getAttribute('data-twi'));});
         };
-        let twOfficialClosePromise=null;
-        let twOfficialCloseData=null;
         function loadTwPrevCloses(){
             // One same-origin bulk TWSE snapshot replaces 50 separate Yahoo proxy calls.
             // Apply it again whenever the 0050 holdings list is refreshed.
@@ -592,14 +585,7 @@
                     el.title=data&&data.priceDate?'證交所盤後收盤價（快照抓取日期：'+data.priceDate+'，個別交易日未提供）':'證交所盤後收盤價暫不可用';
                 });
             };
-            if(twOfficialCloseData){apply(twOfficialCloseData);return Promise.resolve();}
-            if(!twOfficialClosePromise){
-                twOfficialClosePromise=fetch('assets/data/tw-market-snapshot.json',{cache:'no-store'})
-                    .then(r=>{if(!r.ok)throw Error('TWSE close snapshot missing');return r.json();})
-                    .then(data=>{if(!data||typeof data.prices!=='object')throw Error('TWSE close list invalid');twOfficialCloseData=data;return data;})
-                    .catch(()=>{twOfficialCloseData={prices:{}};return twOfficialCloseData;});
-            }
-            return twOfficialClosePromise.then(apply);
+            return loadTwClosingSnapshot().then(apply).catch(()=>apply({prices:{}}));
         }
         function pumpTwQuotes(){
             while(twQuoteActive<4&&twQuoteQueue.length){
@@ -647,10 +633,7 @@
             }
         }
         function loadScheduledTwTop50(){
-            return fetch('assets/data/0050-holdings.json',{cache:'no-store'}).then(r=>{
-                if(!r.ok)throw new Error('snapshot unavailable');
-                return r.json();
-            }).then(applyTw0050Snapshot).catch(()=>{
+            return window.HakuMarketData.getJson('assets/data/0050-holdings.json',{ttlMs:120000}).then(applyTw0050Snapshot).catch(()=>{
                 const note=document.getElementById('tw-weight-note');
                 if(note)note.textContent='⚠ 排程快照尚未建立或暫時無法取得。目前顯示內嵌舊清單（2026/06/30），非最新持股。可手動更新，或前往元大 0050 官方網站確認。';
             });
@@ -721,13 +704,9 @@
             updateMainCryptoCards();setInterval(()=>{if(!document.hidden)updateMainCryptoCards();},5000);
             updateFundingRates();setInterval(updateFundingRates,30000);
         };
-        // 預先載入：台股報價卡、前50大清單與收盤價、美股報價卡——腳本執行時 DOM 已就緒，
-        // 立即開抓，不等 window.onload（外部 iframe 會拖慢 load 事件），也不等頁籤開啟
+        // Keep only the visible overview chart and crypto cards eager; hidden-market widgets load on demand.
         (function preloadQuotes(){
             initMarketOverviewChart(); // 以官方 TradingView widget 顯示 BTC K 線
             startUsStockCards(); // MSTR/STRC 幣安永續報價
-            renderTwSingleQuotes();
-            twStockState.weightLoaded=true;renderTwWeightFilters();renderTwWeightTable();loadScheduledTwTop50();
-            loadTdcc0050();
-            renderMiniSymbolCards(document.getElementById('market-view-us-stock'));usStockState.cardsLoaded=true;
+            // Market-specific charts, TDCC (large shard), and TWSE data load on first tab visit.
         })();
