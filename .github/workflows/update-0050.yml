@@ -46,7 +46,17 @@ jobs:
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add assets/data/0050-holdings.json
           git commit -m "data: refresh official 0050 holdings"
-          git push
-          # A GITHUB_TOKEN commit does not automatically trigger a Pages branch build.
-          # Explicitly request a rebuild so the published JSON gets refreshed.
-          gh api --method POST "repos/${GITHUB_REPOSITORY}/pages/builds"
+          # Concurrent bot data updates can advance main during this job.
+          for attempt in 1 2 3; do
+            git fetch origin main
+            git rebase origin/main
+            if git push origin HEAD:main; then
+              # GITHUB_TOKEN changes do not trigger a branch-based Pages build.
+              gh api --method POST "repos/${GITHUB_REPOSITORY}/pages/builds"
+              exit 0
+            fi
+            echo "Main advanced during 0050 publish; retrying $attempt"
+            sleep 2
+          done
+          echo "Failed to publish 0050 after three attempts" >&2
+          exit 1
