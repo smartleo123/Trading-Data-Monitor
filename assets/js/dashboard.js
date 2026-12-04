@@ -429,6 +429,17 @@
         // repeatedly hammering the same blocked public proxy.
         const yahooProxyHealth=[{failures:0,retryAt:0},{failures:0,retryAt:0}];
         const yahooPending=new Map(),yahooQuoteCache=new Map();
+        const quoteGatewayHealth={failures:0,retryAt:0};
+        function activeQuoteGateway(){
+            const configured=String(window.HAKU_QUOTE_API_BASE||'').trim();
+            if(!configured)return '';
+            try{
+                const url=new URL(configured);
+                if(url.protocol!=='https:'||url.username||url.password||url.search||url.hash||
+                    (url.pathname!=='/'&&url.pathname!==''))return '';
+                return url.origin;
+            }catch(e){return '';}
+        }
         function fetchYahooQuote(symbol){
             const now=Date.now();
             const recent=yahooQuoteCache.get(symbol);
@@ -451,6 +462,33 @@
                 return {price,prevClose,marketTime:Number.isFinite(m.regularMarketTime)?m.regularMarketTime:null};
             };
             const task=(async()=>{
+                // When the opt-in server endpoint exists, use ONLY that endpoint.
+                // Do not evade its 429/503 throttle by switching to anonymous CORS relays.
+                const gateway=activeQuoteGateway();
+                if(gateway){
+                    if(Date.now()<quoteGatewayHealth.retryAt)
+                        throw Error('quote gateway cooling down');
+                    try{
+                        const payload=JSON.parse(await pxFetch(gateway+'/api/quote?symbol='+encodeURIComponent(symbol)));
+                        const price=Number(payload.price),prevClose=Number(payload.prevClose);
+                        const marketTime=Number(payload.marketTime);
+                        if(payload.symbol!==symbol||!String(payload.source||'').includes('Yahoo Finance')||
+                           !Number.isFinite(price)||price<=0||!Number.isFinite(prevClose)||prevClose<=0||
+                           !Number.isFinite(marketTime)||marketTime<=0||
+                           marketTime*1000>Date.now()+180000||
+                           Date.now()-marketTime*1000>10*86400000)
+                            throw Error('quote gateway returned invalid/stale price');
+                        const quote={price,prevClose,marketTime};
+                        quoteGatewayHealth.failures=0;quoteGatewayHealth.retryAt=0;
+                        yahooQuoteCache.set(symbol,{quote,fetchedAt:Date.now()});
+                        return quote;
+                    }catch(error){
+                        quoteGatewayHealth.failures++;
+                        const limited=/\\b(?:429|403|503)\\b/.test(String(error?.message||error));
+                        quoteGatewayHealth.retryAt=Date.now()+(limited?60000:Math.min(60000,3000*2**Math.min(quoteGatewayHealth.failures,4)));
+                        throw error;
+                    }
+                }
                 let lastError;
                 for(let i=0;i<proxies.length;i++){
                     const health=yahooProxyHealth[i];
