@@ -223,8 +223,7 @@
         ['twc-inst-tiles','twc-inst-chart','twc-margin-tiles','twc-margin-chart','twc-rank-buy','twc-rank-sell'].forEach(function(id){
           var el=document.getElementById(id);if(el)el.innerHTML=spinner;
         });
-        return fetch('assets/data/tw-market-snapshot.json',{cache:'no-store'})
-          .then(function(r){if(!r.ok)throw Error('TWSE 快照尚未建立');return r.json();})
+        return window.HakuMarketData.getJson('assets/data/tw-market-snapshot.json',{ttlMs:120000,force:!!force})
           .then(function(data){
             if(!data||!Array.isArray(data.institutional)||!Array.isArray(data.margin)||!Array.isArray(data.leaders))
               throw Error('TWSE 快照格式不完整');
