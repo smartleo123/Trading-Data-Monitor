@@ -1,5 +1,5 @@
 const {test}=require('node:test'),assert=require('node:assert/strict');
-const {parseInstitution,parseT86,parseMargin,parsePrices}=require('../scripts/sync-tw-market.cjs');
+const {parseInstitution,parseT86,parseMargin,parsePrices,missingTradingDates}=require('../scripts/sync-tw-market.cjs');
 test('BFI82U adds dealer cash and hedging while excluding foreign dealer',()=>{
  const j={stat:'OK',data:[['自營商(自行買賣)','0','0','1,000,000,000'],['自營商(避險)','0','0','2,000,000,000'],['投信','0','0','-3,000,000,000'],['外資及陸資(不含外資自營商)','0','0','4,000,000,000'],['外資自營商','0','0','9,000,000,000']]};
  assert.deepEqual(parseInstitution(j),{f:40,t:-30,d:30});
@@ -24,4 +24,17 @@ test('bulk close parser rejects incomplete data and malformed closing prices',()
  assert.equal(Object.keys(parsePrices(records)).length,110);
  assert.equal(parsePrices(records)['1000'],1250.5);
  assert.throws(()=>parsePrices([]),/incomplete/);
+});
+
+test('TWSE sync backfills a new day even if both caches contain 20 historical records',()=>{
+ const existing=Array.from({length:20},(_,i)=>String(20261001+i));
+ const inst=new Map(existing.map(date=>[date,{date}])),margin=new Map(existing.map(date=>[date,{date}]));
+ const dates=['20261204','20261203','20261202'];
+ assert.deepEqual(missingTradingDates(dates,inst,margin,'20261203'),dates);
+ inst.set('20261203',{});margin.set('20261203',{});
+ inst.set('20261202',{});margin.set('20261202',{});
+ assert.deepEqual(missingTradingDates(dates,inst,margin,'20261203'),['20261204']);
+ // Missing margin on an older trading date also needs retry/backfill.
+ margin.delete('20261202');
+ assert.deepEqual(missingTradingDates(dates,inst,margin,'20261203'),['20261204','20261202']);
 });
