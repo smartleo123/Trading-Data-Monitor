@@ -106,7 +106,7 @@ async function run(){
      spot:v.spot
     };
    }catch(e){failures.push({name:meta.instrument_name,reason:String(e.message||e).slice(0,110)});}
-  }finally{await sleep(650);}
+   finally{await sleep(650);}
  }
  const symbols=Object.keys(contracts);
  if(symbols.length<6||!symbols.some(x=>x.endsWith('-C'))||!symbols.some(x=>x.endsWith('-P')))throw Error('Too few live validated two-sided option books ('+symbols.length+'); '+failures.slice(0,3).map(x=>x.reason).join('; '));
