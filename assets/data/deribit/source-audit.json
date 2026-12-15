@@ -1,17 +1,26 @@
 {
   "source": "Deribit production public API",
-  "checkedAt": "2026-12-14T06:23:28.578Z",
-  "serverTime": "2026-12-14T06:23:28.796Z",
-  "clockSkewMs": 218,
-  "spot": 47512.83,
-  "listedInstruments": 1034,
+  "checkedAt": "2026-12-15T04:59:31.634Z",
+  "serverTime": "2026-12-15T04:59:31.873Z",
+  "clockSkewMs": 239,
+  "spot": 44706.74,
+  "listedInstruments": 1014,
   "selected": 56,
   "fresh": 20,
   "followed": 36,
-  "verified": 56,
-  "rejected": 0,
-  "failures": [],
-  "historyObservations": 79,
+  "verified": 54,
+  "rejected": 2,
+  "failures": [
+    {
+      "name": "BTC-25DEC26-56000-C",
+      "reason": "買賣價差超過 20%：26.67%"
+    },
+    {
+      "name": "BTC-25DEC26-55000-C",
+      "reason": "買賣價差超過 20%：28.57%"
+    }
+  ],
+  "historyObservations": 80,
   "archiveMonths": 2,
   "limitations": "Best bid/ask are not guaranteed fills; 4-hour snapshot frequency. Past order books cannot be reconstructed by requesting current ticker."
 }
