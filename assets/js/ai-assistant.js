@@ -218,7 +218,7 @@
       }
 
       /* ── UI helpers ── */
-      function esc(t) { return t.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;'); }
+      function esc(t) { return String(t).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;'); }
       function mdLite(t) {
         return esc(t)
           .replace(/\*\*([^*\n]+)\*\*/g, '<strong>$1</strong>')

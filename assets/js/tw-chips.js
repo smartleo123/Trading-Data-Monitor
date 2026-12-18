@@ -126,6 +126,7 @@
         });
       }
 
+      function escHtml(s) { return String(s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
       /* ── 圖表（SVG 手繪；含 <title> 懸浮提示與圖例） ── */
       function barChart(el, series) { /* series: [{date, f, t, d}] 舊→新 */
         if (!series.length) { el.innerHTML = '<span class="twc-err">近期數據暫時無法取得。</span>'; return; }
@@ -146,7 +147,7 @@
             var v = s[cfg[0]], h = Math.abs(v) * scale;
             if (h < 0.5) return;
             var y; if (v >= 0) { y = upY - h; upY -= h + 1; } else { y = dnY + 1; dnY += h + 1; }
-            rects += '<rect x="' + x.toFixed(1) + '" y="' + y.toFixed(1) + '" width="' + bw + '" height="' + h.toFixed(1) + '" rx="1.5" fill="' + cfg[1] + '"><title>' + s.date + ' ' + cfg[2] + ' ' + fmtE(v) + ' 億</title></rect>';
+            rects += '<rect x="' + x.toFixed(1) + '" y="' + y.toFixed(1) + '" width="' + bw + '" height="' + h.toFixed(1) + '" rx="1.5" fill="' + cfg[1] + '"><title>' + escHtml(s.date) + ' ' + cfg[2] + ' ' + fmtE(v) + ' 億</title></rect>';
           });
         });
         var yLbl = maxAbs.toFixed(0);
@@ -177,9 +178,9 @@
         /* X 軸日期刻度（約 5 個） */
         var stepX = Math.max(1, Math.round((n - 1) / 4));
         for (var i = 0; i < n; i += stepX) {
-          s += '<text x="' + X(i).toFixed(1) + '" y="' + (H - 9) + '" font-size="11" fill="#71717a" text-anchor="middle">' + series[i].date + '</text>';
+          s += '<text x="' + X(i).toFixed(1) + '" y="' + (H - 9) + '" font-size="11" fill="#71717a" text-anchor="middle">' + escHtml(series[i].date) + '</text>';
         }
-        if ((n - 1) % stepX !== 0) s += '<text x="' + X(n - 1).toFixed(1) + '" y="' + (H - 9) + '" font-size="11" fill="#71717a" text-anchor="middle">' + series[n - 1].date + '</text>';
+        if ((n - 1) % stepX !== 0) s += '<text x="' + X(n - 1).toFixed(1) + '" y="' + (H - 9) + '" font-size="11" fill="#71717a" text-anchor="middle">' + escHtml(series[n - 1].date) + '</text>';
         /* 面積漸層＋折線 */
         var line = series.map(function (r, i) { return X(i).toFixed(1) + ',' + Y(r.v).toFixed(1); }).join(' ');
         var gid = 'twg' + Math.round(X(0));
@@ -200,7 +201,7 @@
           var px = X(idx), py = Y(series[idx].v);
           guide.setAttribute('x1', px); guide.setAttribute('x2', px); guide.style.opacity = 1;
           dot.setAttribute('cx', px); dot.setAttribute('cy', py); dot.style.opacity = 1;
-          tip.innerHTML = '<span class="d">' + series[idx].date + '</span>　<span class="v">' + Math.round(series[idx].v).toLocaleString() + ' 億</span>';
+          tip.innerHTML = '<span class="d">' + escHtml(series[idx].date) + '</span>　<span class="v">' + Math.round(series[idx].v).toLocaleString() + ' 億</span>';
           tip.style.left = (px / W * r.width) + 'px'; tip.style.top = (py / H * r.height) + 'px'; tip.style.opacity = 1;
         }
         function onLeave() { guide.style.opacity = 0; dot.style.opacity = 0; tip.style.opacity = 0; }

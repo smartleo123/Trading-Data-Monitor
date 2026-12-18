@@ -4,10 +4,16 @@
   "scripts": {
     "test": "node --test tests/*.test.cjs",
     "test:e2e": "playwright test",
-    "test:e2e:headed": "playwright test --headed"
+    "test:e2e:headed": "playwright test --headed",
+    "lint": "eslint assets/js scripts tests e2e api playwright.config.cjs",
+    "format": "prettier --write eslint.config.mjs",
+    "format:check": "prettier --check eslint.config.mjs"
   },
   "devDependencies": {
-    "jsdom": "26.1.0"
+    "eslint": "^10.17.0",
+    "globals": "^17.15.0",
+    "jsdom": "26.1.0",
+    "prettier": "^3.10.3"
   },
   "engines": {
     "node": ">=20"

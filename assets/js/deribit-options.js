@@ -489,7 +489,7 @@
           function flowHTML(flow) {
             if (!flow || !flow.length) return '<div class="wr-foot">目前無近期成交流資料（或當下成交清淡）。</div>';
             return '<table class="wr-t"><thead><tr><th>合約</th><th>方向</th><th class="num">口數(BTC)</th><th class="num">價格</th><th class="num">IV</th></tr></thead><tbody>'
-              + flow.map(function (t) { return '<tr><td>' + esc(t.exp) + ' ' + fmt$(t.K) + ' ' + (t.type === 'C' ? 'Call' : 'Put') + (t.block ? ' <span class="wr-blk">區塊</span>' : '') + '</td><td>' + (t.dir === 'buy' ? '<span class="wr-dl">買</span>' : '<span class="wr-ds">賣</span>') + '</td><td class="num">' + (Math.round(t.size * 10) / 10) + '</td><td class="num">' + (t.price != null ? t.price : '—') + '</td><td class="num">' + (t.iv != null ? t.iv.toFixed(0) + '%' : '—') + '</td></tr>'; }).join('') + '</tbody></table>';
+              + flow.map(function (t) { return '<tr><td>' + esc(t.exp) + ' ' + fmt$(t.K) + ' ' + (t.type === 'C' ? 'Call' : 'Put') + (t.block ? ' <span class="wr-blk">區塊</span>' : '') + '</td><td>' + (t.dir === 'buy' ? '<span class="wr-dl">買</span>' : '<span class="wr-ds">賣</span>') + '</td><td class="num">' + (Math.round(t.size * 10) / 10) + '</td><td class="num">' + (t.price != null ? esc(t.price) : '—') + '</td><td class="num">' + (t.iv != null ? t.iv.toFixed(0) + '%' : '—') + '</td></tr>'; }).join('') + '</tbody></table>';
           }
 
           /* Risk-gated decision support: model assumptions are explicit,
