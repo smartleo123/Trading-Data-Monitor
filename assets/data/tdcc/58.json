@@ -1,25 +1,25 @@
 {
   "5810": {
     "symbol": "5810",
-    "date": "2026-12-11",
+    "date": "2026-12-18",
     "rows": [
       {
         "grade": 1,
         "range": "1–999",
-        "holders": 27289,
-        "shares": 7950221,
+        "holders": 27285,
+        "shares": 7949988,
         "proportion": 0.86,
-        "cumulativeHolders": 27289,
-        "cumulativePct": 56.2254
+        "cumulativeHolders": 27285,
+        "cumulativePct": 56.2276
       },
       {
         "grade": 2,
         "range": "1,000–5,000",
-        "holders": 12345,
-        "shares": 33565731,
+        "holders": 12343,
+        "shares": 33560138,
         "proportion": 3.66,
-        "cumulativeHolders": 39634,
-        "cumulativePct": 81.6607
+        "cumulativeHolders": 39628,
+        "cumulativePct": 81.6634
       },
       {
         "grade": 3,
@@ -27,17 +27,17 @@
         "holders": 4213,
         "shares": 29029900,
         "proportion": 3.16,
-        "cumulativeHolders": 43847,
-        "cumulativePct": 90.341
+        "cumulativeHolders": 43841,
+        "cumulativePct": 90.3454
       },
       {
         "grade": 4,
         "range": "10,001–15,000",
-        "holders": 1425,
-        "shares": 17389314,
+        "holders": 1424,
+        "shares": 17378314,
         "proportion": 1.89,
-        "cumulativeHolders": 45272,
-        "cumulativePct": 93.277
+        "cumulativeHolders": 45265,
+        "cumulativePct": 93.2799
       },
       {
         "grade": 5,
@@ -45,8 +45,8 @@
         "holders": 730,
         "shares": 13191153,
         "proportion": 1.43,
-        "cumulativeHolders": 46002,
-        "cumulativePct": 94.7811
+        "cumulativeHolders": 45995,
+        "cumulativePct": 94.7842
       },
       {
         "grade": 6,
@@ -54,17 +54,17 @@
         "holders": 812,
         "shares": 19657390,
         "proportion": 2.14,
-        "cumulativeHolders": 46814,
-        "cumulativePct": 96.4541
+        "cumulativeHolders": 46807,
+        "cumulativePct": 96.4576
       },
       {
         "grade": 7,
         "range": "30,001–40,000",
-        "holders": 407,
-        "shares": 14412671,
-        "proportion": 1.57,
-        "cumulativeHolders": 47221,
-        "cumulativePct": 97.2927
+        "holders": 406,
+        "shares": 14375327,
+        "proportion": 1.56,
+        "cumulativeHolders": 47213,
+        "cumulativePct": 97.2942
       },
       {
         "grade": 8,
@@ -72,8 +72,8 @@
         "holders": 321,
         "shares": 14395554,
         "proportion": 1.57,
-        "cumulativeHolders": 47542,
-        "cumulativePct": 97.9541
+        "cumulativeHolders": 47534,
+        "cumulativePct": 97.9557
       },
       {
         "grade": 9,
@@ -81,8 +81,8 @@
         "holders": 555,
         "shares": 38845771,
         "proportion": 4.23,
-        "cumulativeHolders": 48097,
-        "cumulativePct": 99.0976
+        "cumulativeHolders": 48089,
+        "cumulativePct": 99.0995
       },
       {
         "grade": 10,
@@ -90,8 +90,8 @@
         "holders": 241,
         "shares": 32830447,
         "proportion": 3.58,
-        "cumulativeHolders": 48338,
-        "cumulativePct": 99.5941
+        "cumulativeHolders": 48330,
+        "cumulativePct": 99.5961
       },
       {
         "grade": 11,
@@ -99,8 +99,8 @@
         "holders": 98,
         "shares": 26295508,
         "proportion": 2.86,
-        "cumulativeHolders": 48436,
-        "cumulativePct": 99.796
+        "cumulativeHolders": 48428,
+        "cumulativePct": 99.798
       },
       {
         "grade": 12,
@@ -108,8 +108,8 @@
         "holders": 36,
         "shares": 17944132,
         "proportion": 1.95,
-        "cumulativeHolders": 48472,
-        "cumulativePct": 99.8702
+        "cumulativeHolders": 48464,
+        "cumulativePct": 99.8722
       },
       {
         "grade": 13,
@@ -117,8 +117,8 @@
         "holders": 15,
         "shares": 10039270,
         "proportion": 1.09,
-        "cumulativeHolders": 48487,
-        "cumulativePct": 99.9011
+        "cumulativeHolders": 48479,
+        "cumulativePct": 99.9031
       },
       {
         "grade": 14,
@@ -126,16 +126,16 @@
         "holders": 9,
         "shares": 7808676,
         "proportion": 0.85,
-        "cumulativeHolders": 48496,
-        "cumulativePct": 99.9196
+        "cumulativeHolders": 48488,
+        "cumulativePct": 99.9217
       },
       {
         "grade": 15,
         "range": "1,000,001 以上",
-        "holders": 39,
-        "shares": 633083946,
+        "holders": 38,
+        "shares": 633138116,
         "proportion": 69.08,
-        "cumulativeHolders": 48535,
+        "cumulativeHolders": 48526,
         "cumulativePct": 100
       },
       {
@@ -150,10 +150,10 @@
       {
         "grade": 17,
         "range": "合計",
-        "holders": 48535,
+        "holders": 48526,
         "shares": 916439684,
         "proportion": 100,
-        "cumulativeHolders": 48535,
+        "cumulativeHolders": 48526,
         "cumulativePct": 100
       }
     ],
@@ -162,7 +162,7 @@
   },
   "5848": {
     "symbol": "5848",
-    "date": "2026-12-11",
+    "date": "2026-12-18",
     "rows": [
       {
         "grade": 1,
@@ -323,124 +323,124 @@
   },
   "5859": {
     "symbol": "5859",
-    "date": "2026-12-11",
+    "date": "2026-12-18",
     "rows": [
       {
         "grade": 1,
         "range": "1–999",
-        "holders": 891,
-        "shares": 214139,
+        "holders": 889,
+        "shares": 213417,
         "proportion": 0.01,
-        "cumulativeHolders": 891,
-        "cumulativePct": 25.2623
+        "cumulativeHolders": 889,
+        "cumulativePct": 25.2342
       },
       {
         "grade": 2,
         "range": "1,000–5,000",
-        "holders": 1287,
-        "shares": 3273813,
+        "holders": 1290,
+        "shares": 3289456,
         "proportion": 0.22,
-        "cumulativeHolders": 2178,
-        "cumulativePct": 61.7522
+        "cumulativeHolders": 2179,
+        "cumulativePct": 61.8507
       },
       {
         "grade": 3,
         "range": "5,001–10,000",
-        "holders": 575,
-        "shares": 3852546,
+        "holders": 569,
+        "shares": 3810301,
         "proportion": 0.26,
-        "cumulativeHolders": 2753,
-        "cumulativePct": 78.055
+        "cumulativeHolders": 2748,
+        "cumulativePct": 78.0017
       },
       {
         "grade": 4,
         "range": "10,001–15,000",
-        "holders": 187,
-        "shares": 2238865,
+        "holders": 188,
+        "shares": 2251828,
         "proportion": 0.15,
-        "cumulativeHolders": 2940,
-        "cumulativePct": 83.357
+        "cumulativeHolders": 2936,
+        "cumulativePct": 83.3381
       },
       {
         "grade": 5,
         "range": "15,001–20,000",
         "holders": 111,
-        "shares": 1930023,
+        "shares": 1927829,
         "proportion": 0.13,
-        "cumulativeHolders": 3051,
-        "cumulativePct": 86.5041
+        "cumulativeHolders": 3047,
+        "cumulativePct": 86.4888
       },
       {
         "grade": 6,
         "range": "20,001–30,000",
         "holders": 130,
-        "shares": 3220969,
+        "shares": 3219446,
         "proportion": 0.22,
-        "cumulativeHolders": 3181,
-        "cumulativePct": 90.19
+        "cumulativeHolders": 3177,
+        "cumulativePct": 90.1788
       },
       {
         "grade": 7,
         "range": "30,001–40,000",
-        "holders": 52,
-        "shares": 1839761,
+        "holders": 51,
+        "shares": 1802072,
         "proportion": 0.12,
-        "cumulativeHolders": 3233,
-        "cumulativePct": 91.6643
+        "cumulativeHolders": 3228,
+        "cumulativePct": 91.6265
       },
       {
         "grade": 8,
         "range": "40,001–50,000",
         "holders": 39,
-        "shares": 1756116,
+        "shares": 1748805,
         "proportion": 0.12,
-        "cumulativeHolders": 3272,
-        "cumulativePct": 92.7701
+        "cumulativeHolders": 3267,
+        "cumulativePct": 92.7335
       },
       {
         "grade": 9,
         "range": "50,001–100,000",
-        "holders": 94,
-        "shares": 6358139,
-        "proportion": 0.43,
-        "cumulativeHolders": 3366,
-        "cumulativePct": 95.4352
+        "holders": 95,
+        "shares": 6468139,
+        "proportion": 0.44,
+        "cumulativeHolders": 3362,
+        "cumulativePct": 95.43
       },
       {
         "grade": 10,
         "range": "100,001–200,000",
         "holders": 80,
-        "shares": 10842406,
+        "shares": 10844347,
         "proportion": 0.74,
-        "cumulativeHolders": 3446,
-        "cumulativePct": 97.7034
+        "cumulativeHolders": 3442,
+        "cumulativePct": 97.7008
       },
       {
         "grade": 11,
         "range": "200,001–400,000",
         "holders": 33,
-        "shares": 9121111,
+        "shares": 9110111,
         "proportion": 0.62,
-        "cumulativeHolders": 3479,
-        "cumulativePct": 98.6391
+        "cumulativeHolders": 3475,
+        "cumulativePct": 98.6375
       },
       {
         "grade": 12,
         "range": "400,001–600,000",
         "holders": 7,
-        "shares": 3344908,
+        "shares": 3346908,
         "proportion": 0.23,
-        "cumulativeHolders": 3486,
-        "cumulativePct": 98.8375
+        "cumulativeHolders": 3482,
+        "cumulativePct": 98.8362
       },
       {
         "grade": 13,
         "range": "600,001–800,000",
         "holders": 7,
-        "shares": 4812255,
+        "shares": 4827255,
         "proportion": 0.33,
-        "cumulativeHolders": 3493,
-        "cumulativePct": 99.036
+        "cumulativeHolders": 3489,
+        "cumulativePct": 99.0349
       },
       {
         "grade": 14,
@@ -448,16 +448,16 @@
         "holders": 3,
         "shares": 2734461,
         "proportion": 0.18,
-        "cumulativeHolders": 3496,
-        "cumulativePct": 99.1211
+        "cumulativeHolders": 3492,
+        "cumulativePct": 99.1201
       },
       {
         "grade": 15,
         "range": "1,000,001 以上",
         "holders": 31,
-        "shares": 1394737988,
-        "proportion": 96.17,
-        "cumulativeHolders": 3527,
+        "shares": 1394683125,
+        "proportion": 96.16,
+        "cumulativeHolders": 3523,
         "cumulativePct": 100
       },
       {
@@ -472,10 +472,10 @@
       {
         "grade": 17,
         "range": "合計",
-        "holders": 3527,
+        "holders": 3523,
         "shares": 1450277500,
         "proportion": 100,
-        "cumulativeHolders": 3527,
+        "cumulativeHolders": 3523,
         "cumulativePct": 100
       }
     ],
@@ -484,70 +484,70 @@
   },
   "5863": {
     "symbol": "5863",
-    "date": "2026-12-11",
+    "date": "2026-12-18",
     "rows": [
       {
         "grade": 1,
         "range": "1–999",
-        "holders": 19405,
-        "shares": 777364,
+        "holders": 19417,
+        "shares": 777927,
         "proportion": 0.23,
-        "cumulativeHolders": 19405,
-        "cumulativePct": 71.0286
+        "cumulativeHolders": 19417,
+        "cumulativePct": 71.0647
       },
       {
         "grade": 2,
         "range": "1,000–5,000",
-        "holders": 6318,
-        "shares": 11905196,
+        "holders": 6319,
+        "shares": 11920957,
         "proportion": 3.64,
-        "cumulativeHolders": 25723,
-        "cumulativePct": 94.1545
+        "cumulativeHolders": 25736,
+        "cumulativePct": 94.1917
       },
       {
         "grade": 3,
         "range": "5,001–10,000",
-        "holders": 573,
-        "shares": 3976222,
-        "proportion": 1.21,
-        "cumulativeHolders": 26296,
-        "cumulativePct": 96.2518
+        "holders": 567,
+        "shares": 3928523,
+        "proportion": 1.2,
+        "cumulativeHolders": 26303,
+        "cumulativePct": 96.2669
       },
       {
         "grade": 4,
         "range": "10,001–15,000",
-        "holders": 279,
-        "shares": 3480147,
+        "holders": 278,
+        "shares": 3466342,
         "proportion": 1.06,
-        "cumulativeHolders": 26575,
-        "cumulativePct": 97.2731
+        "cumulativeHolders": 26581,
+        "cumulativePct": 97.2843
       },
       {
         "grade": 5,
         "range": "15,001–20,000",
-        "holders": 230,
-        "shares": 3824630,
-        "proportion": 1.17,
-        "cumulativeHolders": 26805,
-        "cumulativePct": 98.1149
+        "holders": 226,
+        "shares": 3749712,
+        "proportion": 1.14,
+        "cumulativeHolders": 26807,
+        "cumulativePct": 98.1115
       },
       {
         "grade": 6,
         "range": "20,001–30,000",
-        "holders": 120,
-        "shares": 2973883,
+        "holders": 121,
+        "shares": 2985833,
         "proportion": 0.91,
-        "cumulativeHolders": 26925,
-        "cumulativePct": 98.5542
+        "cumulativeHolders": 26928,
+        "cumulativePct": 98.5543
       },
       {
         "grade": 7,
         "range": "30,001–40,000",
         "holders": 93,
-        "shares": 3151161,
+        "shares": 3156161,
         "proportion": 0.96,
-        "cumulativeHolders": 27018,
-        "cumulativePct": 98.8946
+        "cumulativeHolders": 27021,
+        "cumulativePct": 98.8947
       },
       {
         "grade": 8,
@@ -555,17 +555,17 @@
         "holders": 38,
         "shares": 1694113,
         "proportion": 0.51,
-        "cumulativeHolders": 27056,
-        "cumulativePct": 99.0337
+        "cumulativeHolders": 27059,
+        "cumulativePct": 99.0338
       },
       {
         "grade": 9,
         "range": "50,001–100,000",
         "holders": 113,
-        "shares": 7790061,
+        "shares": 7777061,
         "proportion": 2.38,
-        "cumulativeHolders": 27169,
-        "cumulativePct": 99.4473
+        "cumulativeHolders": 27172,
+        "cumulativePct": 99.4474
       },
       {
         "grade": 10,
@@ -573,7 +573,7 @@
         "holders": 70,
         "shares": 9821853,
         "proportion": 3,
-        "cumulativeHolders": 27239,
+        "cumulativeHolders": 27242,
         "cumulativePct": 99.7035
       },
       {
@@ -582,7 +582,7 @@
         "holders": 36,
         "shares": 9779386,
         "proportion": 2.99,
-        "cumulativeHolders": 27275,
+        "cumulativeHolders": 27278,
         "cumulativePct": 99.8353
       },
       {
@@ -591,7 +591,7 @@
         "holders": 7,
         "shares": 3235968,
         "proportion": 0.99,
-        "cumulativeHolders": 27282,
+        "cumulativeHolders": 27285,
         "cumulativePct": 99.8609
       },
       {
@@ -600,25 +600,25 @@
         "holders": 8,
         "shares": 5512347,
         "proportion": 1.68,
-        "cumulativeHolders": 27290,
+        "cumulativeHolders": 27293,
         "cumulativePct": 99.8902
       },
       {
         "grade": 14,
         "range": "800,001–1,000,000",
         "holders": 5,
-        "shares": 4655245,
-        "proportion": 1.42,
-        "cumulativeHolders": 27295,
+        "shares": 4685245,
+        "proportion": 1.43,
+        "cumulativeHolders": 27298,
         "cumulativePct": 99.9085
       },
       {
         "grade": 15,
         "range": "1,000,001 以上",
         "holders": 25,
-        "shares": 254028589,
-        "proportion": 77.77,
-        "cumulativeHolders": 27320,
+        "shares": 254114737,
+        "proportion": 77.8,
+        "cumulativeHolders": 27323,
         "cumulativePct": 100
       },
       {
@@ -633,10 +633,10 @@
       {
         "grade": 17,
         "range": "合計",
-        "holders": 27320,
+        "holders": 27323,
         "shares": 326606165,
         "proportion": 100,
-        "cumulativeHolders": 27320,
+        "cumulativeHolders": 27323,
         "cumulativePct": 100
       }
     ],
@@ -645,141 +645,141 @@
   },
   "5864": {
     "symbol": "5864",
-    "date": "2026-12-11",
+    "date": "2026-12-18",
     "rows": [
       {
         "grade": 1,
         "range": "1–999",
-        "holders": 4304,
-        "shares": 942275,
+        "holders": 4312,
+        "shares": 944370,
         "proportion": 0.18,
-        "cumulativeHolders": 4304,
-        "cumulativePct": 27.8973
+        "cumulativeHolders": 4312,
+        "cumulativePct": 27.9836
       },
       {
         "grade": 2,
         "range": "1,000–5,000",
-        "holders": 6227,
-        "shares": 14444698,
-        "proportion": 2.86,
-        "cumulativeHolders": 10531,
-        "cumulativePct": 68.259
+        "holders": 6235,
+        "shares": 14487893,
+        "proportion": 2.87,
+        "cumulativeHolders": 10547,
+        "cumulativePct": 68.447
       },
       {
         "grade": 3,
         "range": "5,001–10,000",
-        "holders": 1742,
-        "shares": 12898944,
-        "proportion": 2.55,
-        "cumulativeHolders": 12273,
-        "cumulativePct": 79.5502
+        "holders": 1734,
+        "shares": 12813767,
+        "proportion": 2.53,
+        "cumulativeHolders": 12281,
+        "cumulativePct": 79.7002
       },
       {
         "grade": 4,
         "range": "10,001–15,000",
-        "holders": 837,
-        "shares": 10245866,
-        "proportion": 2.03,
-        "cumulativeHolders": 13110,
-        "cumulativePct": 84.9754
+        "holders": 831,
+        "shares": 10184362,
+        "proportion": 2.01,
+        "cumulativeHolders": 13112,
+        "cumulativePct": 85.0931
       },
       {
         "grade": 5,
         "range": "15,001–20,000",
-        "holders": 531,
-        "shares": 9508790,
-        "proportion": 1.88,
-        "cumulativeHolders": 13641,
-        "cumulativePct": 88.4172
+        "holders": 523,
+        "shares": 9391943,
+        "proportion": 1.86,
+        "cumulativeHolders": 13635,
+        "cumulativePct": 88.4872
       },
       {
         "grade": 6,
         "range": "20,001–30,000",
         "holders": 502,
-        "shares": 12306815,
+        "shares": 12284117,
         "proportion": 2.43,
-        "cumulativeHolders": 14143,
-        "cumulativePct": 91.671
+        "cumulativeHolders": 14137,
+        "cumulativePct": 91.7451
       },
       {
         "grade": 7,
         "range": "30,001–40,000",
-        "holders": 277,
-        "shares": 9601891,
-        "proportion": 1.9,
-        "cumulativeHolders": 14420,
-        "cumulativePct": 93.4664
+        "holders": 271,
+        "shares": 9356662,
+        "proportion": 1.85,
+        "cumulativeHolders": 14408,
+        "cumulativePct": 93.5038
       },
       {
         "grade": 8,
         "range": "40,001–50,000",
-        "holders": 193,
-        "shares": 8689365,
-        "proportion": 1.72,
-        "cumulativeHolders": 14613,
-        "cumulativePct": 94.7174
+        "holders": 188,
+        "shares": 8478585,
+        "proportion": 1.68,
+        "cumulativeHolders": 14596,
+        "cumulativePct": 94.7239
       },
       {
         "grade": 9,
         "range": "50,001–100,000",
-        "holders": 382,
-        "shares": 26660121,
-        "proportion": 5.28,
-        "cumulativeHolders": 14995,
-        "cumulativePct": 97.1934
+        "holders": 388,
+        "shares": 27089565,
+        "proportion": 5.36,
+        "cumulativeHolders": 14984,
+        "cumulativePct": 97.2419
       },
       {
         "grade": 10,
         "range": "100,001–200,000",
-        "holders": 222,
-        "shares": 31400034,
-        "proportion": 6.22,
-        "cumulativeHolders": 15217,
-        "cumulativePct": 98.6324
+        "holders": 214,
+        "shares": 30154809,
+        "proportion": 5.97,
+        "cumulativeHolders": 15198,
+        "cumulativePct": 98.6307
       },
       {
         "grade": 11,
         "range": "200,001–400,000",
-        "holders": 103,
-        "shares": 28346389,
-        "proportion": 5.61,
-        "cumulativeHolders": 15320,
-        "cumulativePct": 99.3
+        "holders": 104,
+        "shares": 28850956,
+        "proportion": 5.71,
+        "cumulativeHolders": 15302,
+        "cumulativePct": 99.3056
       },
       {
         "grade": 12,
         "range": "400,001–600,000",
-        "holders": 31,
-        "shares": 15143975,
-        "proportion": 3,
-        "cumulativeHolders": 15351,
-        "cumulativePct": 99.5009
+        "holders": 30,
+        "shares": 14586965,
+        "proportion": 2.89,
+        "cumulativeHolders": 15332,
+        "cumulativePct": 99.5003
       },
       {
         "grade": 13,
         "range": "600,001–800,000",
-        "holders": 18,
-        "shares": 12953723,
-        "proportion": 2.56,
-        "cumulativeHolders": 15369,
-        "cumulativePct": 99.6176
+        "holders": 17,
+        "shares": 12122723,
+        "proportion": 2.4,
+        "cumulativeHolders": 15349,
+        "cumulativePct": 99.6106
       },
       {
         "grade": 14,
         "range": "800,001–1,000,000",
-        "holders": 12,
-        "shares": 10984105,
-        "proportion": 2.17,
-        "cumulativeHolders": 15381,
-        "cumulativePct": 99.6954
+        "holders": 13,
+        "shares": 11639274,
+        "proportion": 2.3,
+        "cumulativeHolders": 15362,
+        "cumulativePct": 99.695
       },
       {
         "grade": 15,
         "range": "1,000,001 以上",
         "holders": 47,
-        "shares": 300363093,
-        "proportion": 59.53,
-        "cumulativeHolders": 15428,
+        "shares": 302104093,
+        "proportion": 59.88,
+        "cumulativeHolders": 15409,
         "cumulativePct": 100
       },
       {
@@ -794,10 +794,10 @@
       {
         "grade": 17,
         "range": "合計",
-        "holders": 15428,
+        "holders": 15409,
         "shares": 504490084,
         "proportion": 100,
-        "cumulativeHolders": 15428,
+        "cumulativeHolders": 15409,
         "cumulativePct": 100
       }
     ],
@@ -806,7 +806,7 @@
   },
   "5867": {
     "symbol": "5867",
-    "date": "2026-12-11",
+    "date": "2026-12-18",
     "rows": [
       {
         "grade": 1,
@@ -967,141 +967,141 @@
   },
   "5871": {
     "symbol": "5871",
-    "date": "2026-12-11",
+    "date": "2026-12-18",
     "rows": [
       {
         "grade": 1,
         "range": "1–999",
-        "holders": 42592,
-        "shares": 9987173,
-        "proportion": 0.57,
-        "cumulativeHolders": 42592,
-        "cumulativePct": 36.4056
+        "holders": 42310,
+        "shares": 9914341,
+        "proportion": 0.56,
+        "cumulativeHolders": 42310,
+        "cumulativePct": 36.2163
       },
       {
         "grade": 2,
         "range": "1,000–5,000",
-        "holders": 52938,
-        "shares": 108552479,
-        "proportion": 6.21,
-        "cumulativeHolders": 95530,
-        "cumulativePct": 81.6545
+        "holders": 52933,
+        "shares": 108704153,
+        "proportion": 6.22,
+        "cumulativeHolders": 95243,
+        "cumulativePct": 81.5255
       },
       {
         "grade": 3,
         "range": "5,001–10,000",
-        "holders": 10433,
-        "shares": 72094767,
-        "proportion": 4.12,
-        "cumulativeHolders": 105963,
-        "cumulativePct": 90.5721
+        "holders": 10466,
+        "shares": 72330575,
+        "proportion": 4.14,
+        "cumulativeHolders": 105709,
+        "cumulativePct": 90.4841
       },
       {
         "grade": 4,
         "range": "10,001–15,000",
-        "holders": 3983,
-        "shares": 47778136,
-        "proportion": 2.73,
-        "cumulativeHolders": 109946,
-        "cumulativePct": 93.9766
+        "holders": 4018,
+        "shares": 48215630,
+        "proportion": 2.76,
+        "cumulativeHolders": 109727,
+        "cumulativePct": 93.9234
       },
       {
         "grade": 5,
         "range": "15,001–20,000",
-        "holders": 1748,
-        "shares": 30394646,
-        "proportion": 1.74,
-        "cumulativeHolders": 111694,
-        "cumulativePct": 95.4707
+        "holders": 1788,
+        "shares": 31151786,
+        "proportion": 1.78,
+        "cumulativeHolders": 111515,
+        "cumulativePct": 95.4539
       },
       {
         "grade": 6,
         "range": "20,001–30,000",
-        "holders": 1912,
-        "shares": 46436108,
-        "proportion": 2.66,
-        "cumulativeHolders": 113606,
-        "cumulativePct": 97.105
+        "holders": 1902,
+        "shares": 46182597,
+        "proportion": 2.64,
+        "cumulativeHolders": 113417,
+        "cumulativePct": 97.082
       },
       {
         "grade": 7,
         "range": "30,001–40,000",
         "holders": 869,
-        "shares": 30029780,
-        "proportion": 1.72,
-        "cumulativeHolders": 114475,
-        "cumulativePct": 97.8477
+        "shares": 29988240,
+        "proportion": 1.71,
+        "cumulativeHolders": 114286,
+        "cumulativePct": 97.8258
       },
       {
         "grade": 8,
         "range": "40,001–50,000",
-        "holders": 551,
-        "shares": 24758103,
-        "proportion": 1.41,
-        "cumulativeHolders": 115026,
-        "cumulativePct": 98.3187
+        "holders": 559,
+        "shares": 25085950,
+        "proportion": 1.43,
+        "cumulativeHolders": 114845,
+        "cumulativePct": 98.3043
       },
       {
         "grade": 9,
         "range": "50,001–100,000",
-        "holders": 996,
-        "shares": 68375224,
-        "proportion": 3.91,
-        "cumulativeHolders": 116022,
-        "cumulativePct": 99.17
+        "holders": 1009,
+        "shares": 69252583,
+        "proportion": 3.96,
+        "cumulativeHolders": 115854,
+        "cumulativePct": 99.168
       },
       {
         "grade": 10,
         "range": "100,001–200,000",
-        "holders": 443,
-        "shares": 59981462,
-        "proportion": 3.43,
-        "cumulativeHolders": 116465,
-        "cumulativePct": 99.5487
+        "holders": 450,
+        "shares": 61525830,
+        "proportion": 3.52,
+        "cumulativeHolders": 116304,
+        "cumulativePct": 99.5532
       },
       {
         "grade": 11,
         "range": "200,001–400,000",
-        "holders": 211,
-        "shares": 58623560,
-        "proportion": 3.35,
-        "cumulativeHolders": 116676,
-        "cumulativePct": 99.729
+        "holders": 204,
+        "shares": 56926286,
+        "proportion": 3.26,
+        "cumulativeHolders": 116508,
+        "cumulativePct": 99.7278
       },
       {
         "grade": 12,
         "range": "400,001–600,000",
-        "holders": 76,
-        "shares": 36442390,
-        "proportion": 2.08,
-        "cumulativeHolders": 116752,
-        "cumulativePct": 99.794
+        "holders": 72,
+        "shares": 34611802,
+        "proportion": 1.98,
+        "cumulativeHolders": 116580,
+        "cumulativePct": 99.7894
       },
       {
         "grade": 13,
         "range": "600,001–800,000",
-        "holders": 35,
-        "shares": 24131965,
-        "proportion": 1.38,
-        "cumulativeHolders": 116787,
-        "cumulativePct": 99.8239
+        "holders": 41,
+        "shares": 28549893,
+        "proportion": 1.63,
+        "cumulativeHolders": 116621,
+        "cumulativePct": 99.8245
       },
       {
         "grade": 14,
         "range": "800,001–1,000,000",
-        "holders": 31,
-        "shares": 27878995,
-        "proportion": 1.59,
-        "cumulativeHolders": 116818,
-        "cumulativePct": 99.8504
+        "holders": 26,
+        "shares": 23292640,
+        "proportion": 1.33,
+        "cumulativeHolders": 116647,
+        "cumulativePct": 99.8468
       },
       {
         "grade": 15,
         "range": "1,000,001 以上",
-        "holders": 175,
-        "shares": 1100184796,
-        "proportion": 63.02,
-        "cumulativeHolders": 116993,
+        "holders": 179,
+        "shares": 1099917278,
+        "proportion": 63,
+        "cumulativeHolders": 116826,
         "cumulativePct": 100
       },
       {
@@ -1116,10 +1116,10 @@
       {
         "grade": 17,
         "range": "合計",
-        "holders": 116993,
+        "holders": 116826,
         "shares": 1745649584,
         "proportion": 100,
-        "cumulativeHolders": 116993,
+        "cumulativeHolders": 116826,
         "cumulativePct": 100
       }
     ],
@@ -1128,141 +1128,141 @@
   },
   "5876": {
     "symbol": "5876",
-    "date": "2026-12-11",
+    "date": "2026-12-18",
     "rows": [
       {
         "grade": 1,
         "range": "1–999",
-        "holders": 19656,
-        "shares": 1772136,
+        "holders": 19791,
+        "shares": 1785735,
         "proportion": 0.03,
-        "cumulativeHolders": 19656,
-        "cumulativePct": 41.1231
+        "cumulativeHolders": 19791,
+        "cumulativePct": 41.3752
       },
       {
         "grade": 2,
         "range": "1,000–5,000",
-        "holders": 17581,
-        "shares": 30458376,
-        "proportion": 0.62,
-        "cumulativeHolders": 37237,
-        "cumulativePct": 77.9049
+        "holders": 17536,
+        "shares": 30370900,
+        "proportion": 0.61,
+        "cumulativeHolders": 37327,
+        "cumulativePct": 78.0361
       },
       {
         "grade": 3,
         "range": "5,001–10,000",
-        "holders": 3065,
-        "shares": 20420750,
-        "proportion": 0.41,
-        "cumulativeHolders": 40302,
-        "cumulativePct": 84.3173
+        "holders": 3014,
+        "shares": 20064896,
+        "proportion": 0.4,
+        "cumulativeHolders": 40341,
+        "cumulativePct": 84.3372
       },
       {
         "grade": 4,
         "range": "10,001–15,000",
-        "holders": 1605,
-        "shares": 18391448,
+        "holders": 1599,
+        "shares": 18327319,
         "proportion": 0.37,
-        "cumulativeHolders": 41907,
-        "cumulativePct": 87.6752
+        "cumulativeHolders": 41940,
+        "cumulativePct": 87.6801
       },
       {
         "grade": 5,
         "range": "15,001–20,000",
-        "holders": 677,
-        "shares": 11549737,
+        "holders": 683,
+        "shares": 11664214,
         "proportion": 0.23,
-        "cumulativeHolders": 42584,
-        "cumulativePct": 89.0916
+        "cumulativeHolders": 42623,
+        "cumulativePct": 89.1079
       },
       {
         "grade": 6,
         "range": "20,001–30,000",
-        "holders": 963,
-        "shares": 23063093,
-        "proportion": 0.46,
-        "cumulativeHolders": 43547,
-        "cumulativePct": 91.1063
+        "holders": 966,
+        "shares": 23172984,
+        "proportion": 0.47,
+        "cumulativeHolders": 43589,
+        "cumulativePct": 91.1275
       },
       {
         "grade": 7,
         "range": "30,001–40,000",
-        "holders": 542,
-        "shares": 18431674,
+        "holders": 541,
+        "shares": 18445021,
         "proportion": 0.37,
-        "cumulativeHolders": 44089,
-        "cumulativePct": 92.2403
+        "cumulativeHolders": 44130,
+        "cumulativePct": 92.2585
       },
       {
         "grade": 8,
         "range": "40,001–50,000",
-        "holders": 349,
-        "shares": 15440059,
+        "holders": 350,
+        "shares": 15520203,
         "proportion": 0.31,
-        "cumulativeHolders": 44438,
-        "cumulativePct": 92.9704
+        "cumulativeHolders": 44480,
+        "cumulativePct": 92.9902
       },
       {
         "grade": 9,
         "range": "50,001–100,000",
-        "holders": 1031,
-        "shares": 71918595,
-        "proportion": 1.46,
-        "cumulativeHolders": 45469,
-        "cumulativePct": 95.1274
+        "holders": 1022,
+        "shares": 71355864,
+        "proportion": 1.45,
+        "cumulativeHolders": 45502,
+        "cumulativePct": 95.1268
       },
       {
         "grade": 10,
         "range": "100,001–200,000",
-        "holders": 860,
-        "shares": 120136203,
-        "proportion": 2.44,
-        "cumulativeHolders": 46329,
-        "cumulativePct": 96.9266
+        "holders": 865,
+        "shares": 121429658,
+        "proportion": 2.47,
+        "cumulativeHolders": 46367,
+        "cumulativePct": 96.9352
       },
       {
         "grade": 11,
         "range": "200,001–400,000",
-        "holders": 649,
-        "shares": 185189197,
-        "proportion": 3.77,
-        "cumulativeHolders": 46978,
-        "cumulativePct": 98.2844
+        "holders": 645,
+        "shares": 183631906,
+        "proportion": 3.73,
+        "cumulativeHolders": 47012,
+        "cumulativePct": 98.2836
       },
       {
         "grade": 12,
         "range": "400,001–600,000",
-        "holders": 253,
-        "shares": 123982311,
-        "proportion": 2.52,
-        "cumulativeHolders": 47231,
-        "cumulativePct": 98.8138
+        "holders": 251,
+        "shares": 123157315,
+        "proportion": 2.5,
+        "cumulativeHolders": 47263,
+        "cumulativePct": 98.8084
       },
       {
         "grade": 13,
         "range": "600,001–800,000",
-        "holders": 108,
-        "shares": 74908479,
-        "proportion": 1.52,
-        "cumulativeHolders": 47339,
-        "cumulativePct": 99.0397
+        "holders": 113,
+        "shares": 78093899,
+        "proportion": 1.59,
+        "cumulativeHolders": 47376,
+        "cumulativePct": 99.0446
       },
       {
         "grade": 14,
         "range": "800,001–1,000,000",
         "holders": 77,
-        "shares": 67999740,
+        "shares": 67903628,
         "proportion": 1.38,
-        "cumulativeHolders": 47416,
-        "cumulativePct": 99.2008
+        "cumulativeHolders": 47453,
+        "cumulativePct": 99.2056
       },
       {
         "grade": 15,
         "range": "1,000,001 以上",
-        "holders": 382,
-        "shares": 4126557373,
-        "proportion": 84.04,
-        "cumulativeHolders": 47798,
+        "holders": 380,
+        "shares": 4125295629,
+        "proportion": 84.01,
+        "cumulativeHolders": 47833,
         "cumulativePct": 100
       },
       {
@@ -1277,10 +1277,10 @@
       {
         "grade": 17,
         "range": "合計",
-        "holders": 47798,
+        "holders": 47833,
         "shares": 4910219171,
         "proportion": 100,
-        "cumulativeHolders": 47798,
+        "cumulativeHolders": 47833,
         "cumulativePct": 100
       }
     ],
@@ -1289,79 +1289,79 @@
   },
   "5878": {
     "symbol": "5878",
-    "date": "2026-12-11",
+    "date": "2026-12-18",
     "rows": [
       {
         "grade": 1,
         "range": "1–999",
-        "holders": 584,
-        "shares": 70830,
+        "holders": 581,
+        "shares": 70276,
         "proportion": 0.28,
-        "cumulativeHolders": 584,
-        "cumulativePct": 33.2574
+        "cumulativeHolders": 581,
+        "cumulativePct": 33.1432
       },
       {
         "grade": 2,
         "range": "1,000–5,000",
         "holders": 905,
-        "shares": 1798364,
-        "proportion": 7.18,
-        "cumulativeHolders": 1489,
-        "cumulativePct": 84.795
+        "shares": 1801146,
+        "proportion": 7.19,
+        "cumulativeHolders": 1486,
+        "cumulativePct": 84.769
       },
       {
         "grade": 3,
         "range": "5,001–10,000",
         "holders": 138,
-        "shares": 1050281,
+        "shares": 1049953,
         "proportion": 4.19,
-        "cumulativeHolders": 1627,
-        "cumulativePct": 92.6538
+        "cumulativeHolders": 1624,
+        "cumulativePct": 92.6412
       },
       {
         "grade": 4,
         "range": "10,001–15,000",
         "holders": 36,
-        "shares": 462166,
-        "proportion": 1.84,
-        "cumulativeHolders": 1663,
-        "cumulativePct": 94.7039
+        "shares": 463166,
+        "proportion": 1.85,
+        "cumulativeHolders": 1660,
+        "cumulativePct": 94.6948
       },
       {
         "grade": 5,
         "range": "15,001–20,000",
         "holders": 20,
-        "shares": 357753,
+        "shares": 356753,
         "proportion": 1.42,
-        "cumulativeHolders": 1683,
-        "cumulativePct": 95.8428
+        "cumulativeHolders": 1680,
+        "cumulativePct": 95.8357
       },
       {
         "grade": 6,
         "range": "20,001–30,000",
         "holders": 25,
-        "shares": 614990,
-        "proportion": 2.45,
-        "cumulativeHolders": 1708,
-        "cumulativePct": 97.2665
+        "shares": 616090,
+        "proportion": 2.46,
+        "cumulativeHolders": 1705,
+        "cumulativePct": 97.2618
       },
       {
         "grade": 7,
         "range": "30,001–40,000",
-        "holders": 14,
-        "shares": 505458,
-        "proportion": 2.01,
-        "cumulativeHolders": 1722,
-        "cumulativePct": 98.0638
+        "holders": 13,
+        "shares": 466458,
+        "proportion": 1.86,
+        "cumulativeHolders": 1718,
+        "cumulativePct": 98.0034
       },
       {
         "grade": 8,
         "range": "40,001–50,000",
-        "holders": 4,
-        "shares": 179959,
-        "proportion": 0.71,
-        "cumulativeHolders": 1726,
-        "cumulativePct": 98.2916
+        "holders": 5,
+        "shares": 221959,
+        "proportion": 0.88,
+        "cumulativeHolders": 1723,
+        "cumulativePct": 98.2886
       },
       {
         "grade": 9,
@@ -1369,8 +1369,8 @@
         "holders": 9,
         "shares": 614022,
         "proportion": 2.45,
-        "cumulativeHolders": 1735,
-        "cumulativePct": 98.8041
+        "cumulativeHolders": 1732,
+        "cumulativePct": 98.8021
       },
       {
         "grade": 10,
@@ -1378,52 +1378,52 @@
         "holders": 5,
         "shares": 680399,
         "proportion": 2.71,
-        "cumulativeHolders": 1740,
-        "cumulativePct": 99.0888
+        "cumulativeHolders": 1737,
+        "cumulativePct": 99.0873
       },
       {
         "grade": 11,
         "range": "200,001–400,000",
         "holders": 3,
-        "shares": 680436,
-        "proportion": 2.71,
-        "cumulativeHolders": 1743,
-        "cumulativePct": 99.2597
+        "shares": 694436,
+        "proportion": 2.77,
+        "cumulativeHolders": 1740,
+        "cumulativePct": 99.2584
       },
       {
         "grade": 12,
         "range": "400,001–600,000",
-        "holders": 3,
-        "shares": 1474736,
-        "proportion": 5.89,
-        "cumulativeHolders": 1746,
-        "cumulativePct": 99.4305
+        "holders": 4,
+        "shares": 1945736,
+        "proportion": 7.77,
+        "cumulativeHolders": 1744,
+        "cumulativePct": 99.4866
       },
       {
         "grade": 13,
         "range": "600,001–800,000",
-        "holders": 3,
-        "shares": 2005670,
-        "proportion": 8.01,
-        "cumulativeHolders": 1749,
-        "cumulativePct": 99.6014
+        "holders": 2,
+        "shares": 1360588,
+        "proportion": 5.43,
+        "cumulativeHolders": 1746,
+        "cumulativePct": 99.6007
       },
       {
         "grade": 14,
         "range": "800,001–1,000,000",
-        "holders": 1,
-        "shares": 951000,
-        "proportion": 3.8,
-        "cumulativeHolders": 1750,
-        "cumulativePct": 99.6583
+        "holders": 0,
+        "shares": 0,
+        "proportion": 0,
+        "cumulativeHolders": 1746,
+        "cumulativePct": 99.6007
       },
       {
         "grade": 15,
         "range": "1,000,001 以上",
-        "holders": 6,
-        "shares": 13578239,
-        "proportion": 54.26,
-        "cumulativeHolders": 1756,
+        "holders": 7,
+        "shares": 14683321,
+        "proportion": 58.67,
+        "cumulativeHolders": 1753,
         "cumulativePct": 100
       },
       {
@@ -1438,10 +1438,10 @@
       {
         "grade": 17,
         "range": "合計",
-        "holders": 1756,
+        "holders": 1753,
         "shares": 25024303,
         "proportion": 100,
-        "cumulativeHolders": 1756,
+        "cumulativeHolders": 1753,
         "cumulativePct": 100
       }
     ],
@@ -1450,141 +1450,141 @@
   },
   "5880": {
     "symbol": "5880",
-    "date": "2026-12-11",
+    "date": "2026-12-18",
     "rows": [
       {
         "grade": 1,
         "range": "1–999",
-        "holders": 123841,
-        "shares": 22815759,
+        "holders": 123958,
+        "shares": 22837348,
         "proportion": 0.14,
-        "cumulativeHolders": 123841,
-        "cumulativePct": 30.8534
+        "cumulativeHolders": 123958,
+        "cumulativePct": 30.8303
       },
       {
         "grade": 2,
         "range": "1,000–5,000",
-        "holders": 152634,
-        "shares": 337661785,
+        "holders": 153035,
+        "shares": 338640239,
         "proportion": 2.1,
-        "cumulativeHolders": 276475,
-        "cumulativePct": 68.8803
+        "cumulativeHolders": 276993,
+        "cumulativePct": 68.8926
       },
       {
         "grade": 3,
         "range": "5,001–10,000",
-        "holders": 46460,
-        "shares": 323235713,
+        "holders": 46547,
+        "shares": 324056607,
         "proportion": 2.01,
-        "cumulativeHolders": 322935,
-        "cumulativePct": 80.4552
+        "cumulativeHolders": 323540,
+        "cumulativePct": 80.4696
       },
       {
         "grade": 4,
         "range": "10,001–15,000",
-        "holders": 25258,
-        "shares": 304469516,
+        "holders": 25274,
+        "shares": 304639977,
         "proportion": 1.89,
-        "cumulativeHolders": 348193,
-        "cumulativePct": 86.7479
+        "cumulativeHolders": 348814,
+        "cumulativePct": 86.7556
       },
       {
         "grade": 5,
         "range": "15,001–20,000",
-        "holders": 11429,
-        "shares": 197440562,
-        "proportion": 1.22,
-        "cumulativeHolders": 359622,
-        "cumulativePct": 89.5953
+        "holders": 11448,
+        "shares": 197843081,
+        "proportion": 1.23,
+        "cumulativeHolders": 360262,
+        "cumulativePct": 89.6029
       },
       {
         "grade": 6,
         "range": "20,001–30,000",
-        "holders": 13460,
-        "shares": 323852190,
-        "proportion": 2.01,
-        "cumulativeHolders": 373082,
-        "cumulativePct": 92.9487
+        "holders": 13509,
+        "shares": 325010683,
+        "proportion": 2.02,
+        "cumulativeHolders": 373771,
+        "cumulativePct": 92.9628
       },
       {
         "grade": 7,
         "range": "30,001–40,000",
-        "holders": 6573,
-        "shares": 226238339,
+        "holders": 6563,
+        "shares": 225934092,
         "proportion": 1.4,
-        "cumulativeHolders": 379655,
-        "cumulativePct": 94.5862
+        "cumulativeHolders": 380334,
+        "cumulativePct": 94.5952
       },
       {
         "grade": 8,
         "range": "40,001–50,000",
-        "holders": 4114,
-        "shares": 183255353,
-        "proportion": 1.14,
-        "cumulativeHolders": 383769,
-        "cumulativePct": 95.6112
+        "holders": 4106,
+        "shares": 182933492,
+        "proportion": 1.13,
+        "cumulativeHolders": 384440,
+        "cumulativePct": 95.6164
       },
       {
         "grade": 9,
         "range": "50,001–100,000",
-        "holders": 8698,
-        "shares": 597544180,
-        "proportion": 3.71,
-        "cumulativeHolders": 392467,
-        "cumulativePct": 97.7782
+        "holders": 8702,
+        "shares": 598017704,
+        "proportion": 3.72,
+        "cumulativeHolders": 393142,
+        "cumulativePct": 97.7807
       },
       {
         "grade": 10,
         "range": "100,001–200,000",
-        "holders": 4915,
-        "shares": 666077924,
+        "holders": 4916,
+        "shares": 666645439,
         "proportion": 4.14,
-        "cumulativeHolders": 397382,
-        "cumulativePct": 99.0027
+        "cumulativeHolders": 398058,
+        "cumulativePct": 99.0034
       },
       {
         "grade": 11,
         "range": "200,001–400,000",
-        "holders": 2202,
-        "shares": 603593181,
+        "holders": 2200,
+        "shares": 602924931,
         "proportion": 3.75,
-        "cumulativeHolders": 399584,
-        "cumulativePct": 99.5513
+        "cumulativeHolders": 400258,
+        "cumulativePct": 99.5506
       },
       {
         "grade": 12,
         "range": "400,001–600,000",
-        "holders": 639,
-        "shares": 307410114,
-        "proportion": 1.91,
-        "cumulativeHolders": 400223,
+        "holders": 643,
+        "shares": 309239689,
+        "proportion": 1.92,
+        "cumulativeHolders": 400901,
         "cumulativePct": 99.7105
       },
       {
         "grade": 13,
         "range": "600,001–800,000",
-        "holders": 267,
-        "shares": 183841292,
-        "proportion": 1.14,
-        "cumulativeHolders": 400490,
-        "cumulativePct": 99.777
+        "holders": 265,
+        "shares": 182216597,
+        "proportion": 1.13,
+        "cumulativeHolders": 401166,
+        "cumulativePct": 99.7764
       },
       {
         "grade": 14,
         "range": "800,001–1,000,000",
-        "holders": 139,
-        "shares": 123830839,
-        "proportion": 0.77,
-        "cumulativeHolders": 400629,
-        "cumulativePct": 99.8117
+        "holders": 143,
+        "shares": 127198203,
+        "proportion": 0.79,
+        "cumulativeHolders": 401309,
+        "cumulativePct": 99.812
       },
       {
         "grade": 15,
         "range": "1,000,001 以上",
         "holders": 756,
-        "shares": 11671693590,
-        "proportion": 72.61,
-        "cumulativeHolders": 401385,
+        "shares": 11664822255,
+        "proportion": 72.57,
+        "cumulativeHolders": 402065,
         "cumulativePct": 100
       },
       {
@@ -1599,10 +1599,10 @@
       {
         "grade": 17,
         "range": "合計",
-        "holders": 401385,
+        "holders": 402065,
         "shares": 16072960337,
         "proportion": 100,
-        "cumulativeHolders": 401385,
+        "cumulativeHolders": 402065,
         "cumulativePct": 100
       }
     ],
@@ -1611,106 +1611,106 @@
   },
   "5871A": {
     "symbol": "5871A",
-    "date": "2026-12-11",
+    "date": "2026-12-18",
     "rows": [
       {
         "grade": 1,
         "range": "1–999",
-        "holders": 4257,
-        "shares": 746751,
+        "holders": 4258,
+        "shares": 746782,
         "proportion": 0.49,
-        "cumulativeHolders": 4257,
-        "cumulativePct": 53.3726
+        "cumulativeHolders": 4258,
+        "cumulativePct": 53.3651
       },
       {
         "grade": 2,
         "range": "1,000–5,000",
-        "holders": 2677,
-        "shares": 4415889,
-        "proportion": 2.94,
-        "cumulativeHolders": 6934,
-        "cumulativePct": 86.9358
+        "holders": 2683,
+        "shares": 4441874,
+        "proportion": 2.96,
+        "cumulativeHolders": 6941,
+        "cumulativePct": 86.9909
       },
       {
         "grade": 3,
         "range": "5,001–10,000",
-        "holders": 288,
-        "shares": 2348831,
-        "proportion": 1.56,
-        "cumulativeHolders": 7222,
-        "cumulativePct": 90.5466
+        "holders": 286,
+        "shares": 2331831,
+        "proportion": 1.55,
+        "cumulativeHolders": 7227,
+        "cumulativePct": 90.5753
       },
       {
         "grade": 4,
         "range": "10,001–15,000",
-        "holders": 145,
-        "shares": 1893693,
-        "proportion": 1.26,
-        "cumulativeHolders": 7367,
-        "cumulativePct": 92.3646
+        "holders": 141,
+        "shares": 1839693,
+        "proportion": 1.22,
+        "cumulativeHolders": 7368,
+        "cumulativePct": 92.3424
       },
       {
         "grade": 5,
         "range": "15,001–20,000",
-        "holders": 98,
-        "shares": 1820077,
-        "proportion": 1.21,
-        "cumulativeHolders": 7465,
-        "cumulativePct": 93.5933
+        "holders": 102,
+        "shares": 1903127,
+        "proportion": 1.26,
+        "cumulativeHolders": 7470,
+        "cumulativePct": 93.6208
       },
       {
         "grade": 6,
         "range": "20,001–30,000",
         "holders": 137,
-        "shares": 3520300,
-        "proportion": 2.34,
-        "cumulativeHolders": 7602,
-        "cumulativePct": 95.3109
+        "shares": 3506300,
+        "proportion": 2.33,
+        "cumulativeHolders": 7607,
+        "cumulativePct": 95.3378
       },
       {
         "grade": 7,
         "range": "30,001–40,000",
-        "holders": 58,
-        "shares": 2085993,
-        "proportion": 1.39,
-        "cumulativeHolders": 7660,
-        "cumulativePct": 96.0381
+        "holders": 54,
+        "shares": 1933078,
+        "proportion": 1.28,
+        "cumulativeHolders": 7661,
+        "cumulativePct": 96.0145
       },
       {
         "grade": 8,
         "range": "40,001–50,000",
-        "holders": 56,
-        "shares": 2594893,
-        "proportion": 1.72,
-        "cumulativeHolders": 7716,
-        "cumulativePct": 96.7402
+        "holders": 58,
+        "shares": 2697808,
+        "proportion": 1.79,
+        "cumulativeHolders": 7719,
+        "cumulativePct": 96.7414
       },
       {
         "grade": 9,
         "range": "50,001–100,000",
-        "holders": 115,
-        "shares": 8686002,
-        "proportion": 5.79,
-        "cumulativeHolders": 7831,
-        "cumulativePct": 98.182
+        "holders": 114,
+        "shares": 8572936,
+        "proportion": 5.71,
+        "cumulativeHolders": 7833,
+        "cumulativePct": 98.1702
       },
       {
         "grade": 10,
         "range": "100,001–200,000",
-        "holders": 60,
-        "shares": 7955651,
-        "proportion": 5.3,
-        "cumulativeHolders": 7891,
-        "cumulativePct": 98.9343
+        "holders": 62,
+        "shares": 8277708,
+        "proportion": 5.51,
+        "cumulativeHolders": 7895,
+        "cumulativePct": 98.9472
       },
       {
         "grade": 11,
         "range": "200,001–400,000",
-        "holders": 38,
-        "shares": 10076382,
-        "proportion": 6.71,
-        "cumulativeHolders": 7929,
-        "cumulativePct": 99.4107
+        "holders": 37,
+        "shares": 9936325,
+        "proportion": 6.62,
+        "cumulativeHolders": 7932,
+        "cumulativePct": 99.411
       },
       {
         "grade": 12,
@@ -1718,26 +1718,26 @@
         "holders": 11,
         "shares": 5424000,
         "proportion": 3.61,
-        "cumulativeHolders": 7940,
-        "cumulativePct": 99.5486
+        "cumulativeHolders": 7943,
+        "cumulativePct": 99.5488
       },
       {
         "grade": 13,
         "range": "600,001–800,000",
         "holders": 5,
-        "shares": 3403088,
-        "proportion": 2.26,
-        "cumulativeHolders": 7945,
-        "cumulativePct": 99.6113
+        "shares": 3356088,
+        "proportion": 2.23,
+        "cumulativeHolders": 7948,
+        "cumulativePct": 99.6115
       },
       {
         "grade": 14,
         "range": "800,001–1,000,000",
         "holders": 6,
-        "shares": 5618000,
+        "shares": 5622000,
         "proportion": 3.74,
-        "cumulativeHolders": 7951,
-        "cumulativePct": 99.6866
+        "cumulativeHolders": 7954,
+        "cumulativePct": 99.6867
       },
       {
         "grade": 15,
@@ -1745,7 +1745,7 @@
         "holders": 25,
         "shares": 89410450,
         "proportion": 59.6,
-        "cumulativeHolders": 7976,
+        "cumulativeHolders": 7979,
         "cumulativePct": 100
       },
       {
@@ -1760,10 +1760,10 @@
       {
         "grade": 17,
         "range": "合計",
-        "holders": 7976,
+        "holders": 7979,
         "shares": 150000000,
         "proportion": 100,
-        "cumulativeHolders": 7976,
+        "cumulativeHolders": 7979,
         "cumulativePct": 100
       }
     ],
