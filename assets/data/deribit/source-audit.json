@@ -1,17 +1,17 @@
 {
   "source": "Deribit production public API",
-  "checkedAt": "2026-12-27T05:35:18.562Z",
-  "serverTime": "2026-12-27T05:35:18.739Z",
-  "clockSkewMs": 177,
-  "spot": 49206.56,
-  "listedInstruments": 952,
+  "checkedAt": "2026-12-27T15:16:43.847Z",
+  "serverTime": "2026-12-27T15:16:44.045Z",
+  "clockSkewMs": 198,
+  "spot": 49798.64,
+  "listedInstruments": 944,
   "selected": 56,
   "fresh": 20,
   "followed": 36,
   "verified": 56,
   "rejected": 0,
   "failures": [],
-  "historyObservations": 116,
+  "historyObservations": 117,
   "archiveMonths": 2,
   "limitations": "Best bid/ask are not guaranteed fills; 4-hour snapshot frequency. Past order books cannot be reconstructed by requesting current ticker."
 }
